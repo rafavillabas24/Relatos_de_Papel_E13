@@ -1,16 +1,56 @@
-# React + Vite
+# Relatos de Papel
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Aplicación web de una librería, hecha con React y Vite para la asignatura de Desarrollo FullStack
 
-Currently, two official plugins are available:
+## Puesta en marcha
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+```bash
+git clone https://github.com/rafavillabas24/Relatos_de_Papel_E13.git
+cd Relatos_de_Papel_E13
+npm i
+npm run dev
+```
 
-## React Compiler
+Abre la URL que aparece en la terminal (normalmente http://localhost:5173).
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Tecnologías
 
-## Expanding the ESLint configuration
+- [React](https://react.dev/) + [Vite](https://vite.dev/)
+- [Tailwind CSS](https://tailwindcss.com/docs)
+- [React Router](https://reactrouter.com/home)
+- [Font Awesome](https://docs.fontawesome.com/) (iconos; [buscador](https://fontawesome.com/search?ic=free))
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+Ya vienen en `package.json`, así que `npm i` las instala todas.
+
+## Estructura del proyecto
+
+```
+├── public/              # Archivos estáticos (favicon, iconos)
+├── scripts/
+│   └── generateBooks.js # Genera src/data/books.js
+└── src/
+    ├── assets/          # Imágenes y otros recursos
+    ├── components/      # Button, Navbar, Footer, SearchBar
+    │   ├── books/       # BookCard
+    │   └── cart/        # CartModal, CartItem
+    ├── context/         # AuthContext (autenticación)
+    ├── data/            # books.js y mockData.js
+    ├── hooks/           # useForm
+    ├── pages/           # Landing, Home, Login, Profile, BookDetail, Checkout
+    ├── routes/          # AppRouter.jsx y routes.jsx
+    ├── App.css
+    ├── App.jsx          # Layout principal
+    └── main.jsx         # Punto de entrada
+```
+
+## Datos de los libros
+
+`src/data/books.js` se genera con un script que se ejecuta a mano, desde la raíz del proyecto:
+
+```bash
+node scripts/generateBooks.js
+```
+
+## Estilos
+
+Los colores se definen en `@theme`, dentro del CSS principal. Usa las clases de la paleta (`bg-primary`, `text-text`, `bg-surface`...) y evita colores directos como `bg-blue-600`.
