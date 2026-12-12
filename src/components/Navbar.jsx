@@ -1,12 +1,13 @@
 import { Button } from "./Button";
 import { SearchBar } from "./SearchBar";
 import { Link } from "react-router";
+import logo from "../assets/logo.jpg";
 
 export const Navbar = ({ setIsOpen, isOpen }) => {
   return (
     <nav className="flex items-center justify-between bg-background px-6 py-3">
-      <Link className="text-lg font-black font-serif text-text" to="/">
-        Relatos de Papel
+      <Link className="shrink-0" to="/">
+        <img src={logo} alt="Relatos de Papel" className="h-12 w-auto mix-blend-multiply" />
       </Link>
 
       <SearchBar onSearch={(query) => console.log(query)} />
