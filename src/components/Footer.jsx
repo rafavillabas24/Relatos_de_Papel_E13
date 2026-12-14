@@ -1,10 +1,5 @@
 import { Link } from "react-router";
 
-const links = [
-  { to: "/", label: "Inicio" },
-  { to: "/profile", label: "Perfil" },
-];
-
 const socials = [
   { href: "https://instagram.com", label: "Instagram", icon: "fa-instagram" },
   { href: "https://x.com", label: "X", icon: "fa-x-twitter" },
@@ -17,18 +12,6 @@ export const Footer = () => {
         <Link to="/" className="font-serif text-2xl font-black">
           Relatos de Papel
         </Link>
-
-        <nav className="flex gap-8 text-sm text-text/70">
-          {links.map(({ to, label }) => (
-            <Link
-              key={to}
-              to={to}
-              className="transition-colors hover:text-primary"
-            >
-              {label}
-            </Link>
-          ))}
-        </nav>
 
         <div className="flex gap-3">
           {socials.map(({ href, label, icon }) => (
