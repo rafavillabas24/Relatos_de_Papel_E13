@@ -1,8 +1,11 @@
 import { Button } from "./Button";
 import { SearchBar } from "./SearchBar";
 import { Link } from "react-router";
+import { useCart } from "../hooks/useCart";
 
 export const Navbar = ({ setIsOpen, isOpen }) => {
+  const { toggleCart } = useCart();
+
   return (
     <nav className="flex items-center justify-between bg-background px-6 py-3">
       <Link className="text-lg font-black font-serif text-text" to="/">
@@ -23,7 +26,8 @@ export const Navbar = ({ setIsOpen, isOpen }) => {
         <Button
           variant="icon"
           aria-label="Carrito"
-          onClick={() => setIsOpen(!isOpen)}
+          data-cart-toggle
+          onClick={toggleCart}
         >
           <i className="fa-solid fa-cart-shopping text-md"></i>
         </Button>
