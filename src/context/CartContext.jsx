@@ -24,6 +24,17 @@ export const CartProvider = ({ children }) => {
         setIsCartOpen(true);
     };
 
+    const decreaseQuantity = (bookId) => {
+        setItems((currentItems) =>
+            currentItems.flatMap((item) => {
+            if (item.id !== bookId) return [item];
+            if (item.quantity <= 1) return [];
+
+            return [{ ...item, quantity: item.quantity - 1 }];
+            }),
+        );
+    };
+
     const removeFromCart = (bookId) => {
         setItems((currentItems) =>
         currentItems.filter((item) => item.id !== bookId), // filter() conserva todos los elementos que no coinciden con el bookId, eliminando así el libro del carrito
@@ -39,7 +50,7 @@ export const CartProvider = ({ children }) => {
     }, []);
 
     return (
-        <CartContext.Provider value={{ items, addToCart, removeFromCart, isCartOpen, toggleCart, closeCart }}>
+        <CartContext.Provider value={{ items, addToCart, removeFromCart, decreaseQuantity, isCartOpen, toggleCart, closeCart }}>
         {children}
         </CartContext.Provider>
     );

@@ -1,4 +1,4 @@
-import { ProfilePage, LoginPage, LandingPage, BookDetailPage } from "../pages";
+import { ProfilePage, LoginPage, LandingPage, BookDetailPage, CheckoutPage } from "../pages";
 
 export const routes = [
   {
@@ -17,4 +17,8 @@ export const routes = [
     path: "/books/:id",
     element: <BookDetailPage />,
   },
+  {
+    path: "/checkout",
+    element: <CheckoutPage />,
+  }
 ];
