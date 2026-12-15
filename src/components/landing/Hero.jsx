@@ -1,8 +1,8 @@
 import { useState } from "react";
 import { useNavigate } from "react-router";
 import { Button } from "../Button";
-import { BookCover } from "../books/BookCover";
-import { books } from "../../data/books";
+import { BookCover } from "../books";
+import { books } from "../../data";
 import heroImage from "../../assets/landing/hero-img.jpg";
 
 const getRandomBooks = () => {

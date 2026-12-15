@@ -1,6 +1,6 @@
 import { Link } from "react-router";
 import { Button } from "../Button";
-import { useCart } from "../../hooks/useCart";
+import { useCart } from "../../hooks";
 import { BookCover } from "./BookCover";
 
 export const BookCard = ({ id, title, author, price, imageUrl }) => {

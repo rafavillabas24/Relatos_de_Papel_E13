@@ -1,4 +1,4 @@
-import { BookCover } from "../books/BookCover";
+import { BookCover } from "../books";
 import { Button } from "../Button";
 
 export const CartItem = ({

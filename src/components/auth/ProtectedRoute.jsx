@@ -1,5 +1,5 @@
 import { Navigate } from "react-router";
-import { useAuth } from "../../hooks/useAuth";
+import { useAuth } from "../../hooks";
 
 // Envuelve una vista que requiere sesión iniciada; si no la hay, redirige a /login.
 export const ProtectedRoute = ({ children }) => {

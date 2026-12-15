@@ -1,6 +1,6 @@
 import { Navigate } from "react-router";
-import { LoginForm } from "../components/auth/LoginForm";
-import { useAuth } from "../hooks/useAuth";
+import { LoginForm } from "../components/auth";
+import { useAuth } from "../hooks";
 
 export const LoginPage = () => {
   const { isAuthenticated } = useAuth();

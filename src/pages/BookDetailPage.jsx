@@ -1,7 +1,7 @@
 import { useParams } from "react-router";
 import { Button } from "../components/Button";
-import { books } from "../data/books";
-import { useCart } from "../hooks/useCart";
+import { books } from "../data";
+import { useCart } from "../hooks";
 
 // añadido lo básico para que funcione el CARRITO (versión mínima!!)
 
@@ -19,9 +19,7 @@ export const BookDetailPage = () => {
       <h1 className="text-2xl font-bold">{book.title}</h1>
       <p>{book.author}</p>
 
-      <Button onClick={() => addToCart(book)}>
-        Añadir al carrito
-      </Button>
+      <Button onClick={() => addToCart(book)}>Añadir al carrito</Button>
     </section>
   );
 };

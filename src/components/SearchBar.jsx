@@ -1,8 +1,8 @@
-export const SearchBar = ({ onSearch }) => {
+export const SearchBar = ({ onSearch, defaultValue = "" }) => {
   const handleSubmit = (e) => {
     e.preventDefault();
     const query = new FormData(e.currentTarget).get("query").trim();
-    onSearch?.(query);
+    onSearch(query);
   };
 
   return (
@@ -16,9 +16,11 @@ export const SearchBar = ({ onSearch }) => {
         aria-hidden="true"
       ></i>
       <input
+        key={defaultValue}
         type="search"
         name="query"
-        placeholder="Buscar por título, autor, género o palabra clave"
+        defaultValue={defaultValue}
+        placeholder="Buscar por título"
         aria-label="Buscar"
         className="w-full rounded-lg bg-surface py-2 pl-10 pr-4 text-text placeholder:text-text/50 focus:outline-none focus:ring-primary focus:ring-1"
       />

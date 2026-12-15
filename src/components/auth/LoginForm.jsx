@@ -3,8 +3,7 @@ import { useNavigate } from "react-router";
 import { Button } from "../Button";
 import { FormField } from "./FormField";
 import { AlertMessage } from "./AlertMessage";
-import { useForm } from "../../hooks/useForm";
-import { useAuth } from "../../hooks/useAuth";
+import { useForm, useAuth } from "../../hooks";
 
 export const LoginForm = () => {
   const { values, handleChange, reset } = useForm({ email: "", password: "" });

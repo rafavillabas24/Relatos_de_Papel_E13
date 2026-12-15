@@ -1,8 +1,8 @@
-import { BookCard } from "../components/books/BookCard";
-import { books } from "../data/books";
-import { Hero } from "../components/landing/Hero";
-import { Section } from "../components/landing/Section";
 import { Link } from "react-router";
+import { books } from "../data";
+import { Hero } from "../components/landing";
+import { Section } from "../components/landing";
+import { BookCard } from "../components/books";
 
 const categories = [
   { name: "Novela", icon: "fa-book" },

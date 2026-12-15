@@ -5,6 +5,8 @@ const variants = {
     "size-7 text-sm rounded-full text-text hover:bg-primary/10 disabled:opacity-40",
   secondary:
     "bg-secondary text-text hover:bg-secondary-hover px-4 py-2 rounded-lg",
+  outline:
+    "border border-text/20 text-text hover:bg-text/5 px-4 py-2 rounded-lg",
   text: "text-text hover:text-text-hover px-4 py-2 rounded-lg",
 };
 
