@@ -2,6 +2,7 @@ import { useEffect, useRef } from "react";
 import { CartItem } from "./CartItem";
 import { useCart } from "../../hooks/useCart";
 import {Link} from "react-router";
+import {Button} from "../Button";
 
 export const CartModal = () => {
   const {
@@ -11,6 +12,7 @@ export const CartModal = () => {
     decreaseQuantity,
     isCartOpen,
     closeCart,
+    cartMessages,
   } = useCart();
 
   const cartRef = useRef(null);
@@ -45,9 +47,20 @@ export const CartModal = () => {
   return (
     <div
       ref={cartRef}
-      className="fixed top-18 right-2 z-50 w-85 origin-top-right rounded-xl bg-surface/80 p-4 shadow-lg backdrop-blur-sm transition-all duration-300 ease-out starting:scale-95 starting:opacity-0"
+      className="fixed top-18 right-2 z-50 flex max-h-[calc(100vh_-_5rem)] w-85 flex-col overflow-hidden rounded-xl bg-surface/80 p-4 shadow-lg backdrop-blur-sm transition-all duration-300 ease-out starting:scale-95 starting:opacity-0"
     >
-      <h2 className="mb-2 text-lg font-bold">Carrito</h2>
+      <div className="mb-2 flex items-center justify-between">
+        <h2 className="text-lg font-bold">Carrito</h2>
+
+        <Button
+          variant="icon"
+          aria-label="Cerrar carrito"
+          onClick={closeCart}
+        >
+          <i className="fa-solid fa-xmark" aria-hidden="true"></i>
+        </Button>
+      </div>
+
       <hr className="my-2 border-text/25" />
 
       {items.length === 0 ? (
@@ -61,7 +74,7 @@ export const CartModal = () => {
         </div>
       ) : (
         <>
-          <div className="space-y-3">
+          <div className="min-h-0 flex-1 space-y-3 overflow-y-auto pr-2">
             {items.map((book) => (
               <CartItem
                 key={book.id}
@@ -70,6 +83,7 @@ export const CartModal = () => {
                 price={book.price}
                 imageUrl={book.imageUrl}
                 quantity={book.quantity}
+                message={cartMessages[book.id]}
                 onIncrease={() => addToCart(book)}
                 onDecrease={() => decreaseQuantity(book.id)}
                 onRemove={() => removeFromCart(book.id)}
