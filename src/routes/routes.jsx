@@ -4,6 +4,7 @@ import {
   LandingPage,
   BookDetailPage,
   CatalogPage,
+  CheckoutPage,
 } from "../pages";
 
 export const routes = [
@@ -26,5 +27,9 @@ export const routes = [
   {
     path: "/catalogo",
     element: <CatalogPage />,
+  },
+  {
+    path: "/checkout",
+    element: <CheckoutPage />,
   },
 ];
