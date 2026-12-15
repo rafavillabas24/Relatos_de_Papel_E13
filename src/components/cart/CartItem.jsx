@@ -10,6 +10,7 @@ export const CartItem = ({
   onDecrease,
   onRemove,
 }) => {
+  const lineSubtotal = price * quantity;
   return (
     <div className="flex gap-3">
       <img src={imageUrl} className="h-24 w-16 rounded-md object-cover" />
@@ -17,6 +18,7 @@ export const CartItem = ({
         <h3 className="truncate text-base font-bold text-text">{title}</h3>
         <p className="text-sm text-text/75">{author}</p>
         <p className="font-medium text-text">{price.toFixed(2)} €</p>
+        <p className="text-sm text-text/75">Subtotal: {lineSubtotal.toFixed(2)} €</p>
 
         <div className="mt-2 flex items-center gap-1">
           <Button variant="iconSm" onClick={onDecrease}>
