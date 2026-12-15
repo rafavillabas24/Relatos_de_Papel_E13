@@ -1,4 +1,11 @@
-import { ProfilePage, LoginPage, LandingPage, BookDetailPage, CheckoutPage } from "../pages";
+import {
+  ProfilePage,
+  LoginPage,
+  LandingPage,
+  BookDetailPage,
+  CatalogPage,
+  CheckoutPage,
+} from "../pages";
 
 export const routes = [
   {
@@ -18,7 +25,11 @@ export const routes = [
     element: <BookDetailPage />,
   },
   {
+    path: "/catalogo",
+    element: <CatalogPage />,
+  },
+  {
     path: "/checkout",
     element: <CheckoutPage />,
-  }
+  },
 ];
