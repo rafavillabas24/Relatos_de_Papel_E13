@@ -7,13 +7,10 @@ import { useCart } from "../hooks/useCart";
 export const Navbar = () => {
   const { toggleCart, items } = useCart();
 
-  const cartItemCount = items.reduce(
-    (total, item) => total + item.quantity,
-    0,
-  );
+  const cartItemCount = items.reduce((total, item) => total + item.quantity, 0);
 
   return (
-    <nav className="flex items-center justify-between bg-background px-6 py-3">
+    <nav className="flex items-center justify-between bg-background px-4 py-3 sm:px-6 md:flex-nowrap lg:px-16 xl:px-32">
       <Link className="shrink-0" to="/">
         <img
           src={logo}

@@ -1,6 +1,7 @@
 import { Link } from "react-router";
 import { Button } from "../Button";
 import { useCart } from "../../hooks/useCart";
+import { BookCover } from "./BookCover";
 
 export const BookCard = ({ id, title, author, price, imageUrl }) => {
   const { addToCart } = useCart();
@@ -11,11 +12,7 @@ export const BookCard = ({ id, title, author, price, imageUrl }) => {
       {" "}
       {/* envolver tarjeta en un div, para que link y button sean hermanos (para que no sean controles interactivos anidados) */}
       <Link to={`/books/${id}`} className="group flex w-full flex-col">
-        <img
-          src={imageUrl}
-          alt={`Portada de ${title}`}
-          className="aspect-2/3 w-full rounded-md object-cover transition group-hover:scale-105 group-hover:brightness-90"
-        />
+        <BookCover src={imageUrl} className="w-full" />
         <h3 className="mt-3 line-clamp-1 text-lg font-bold text-text">
           {title}
         </h3>
@@ -25,7 +22,6 @@ export const BookCard = ({ id, title, author, price, imageUrl }) => {
       <div className="mt-2 flex justify-end">
         <Button
           variant="iconSm"
-          aria-label={`Añadir ${title} al carrito`}
           title="Añadir al carrito"
           onClick={() => addToCart(book)}
         >
