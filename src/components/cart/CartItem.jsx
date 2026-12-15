@@ -6,6 +6,7 @@ export const CartItem = ({
   price = 19.99,
   imageUrl = "https://placehold.co/64x96",
   quantity = 1,
+  message,
   onIncrease,
   onDecrease,
   onRemove,
@@ -34,6 +35,18 @@ export const CartItem = ({
             </Button>
           </div>
         </div>
+        {message && (
+          <div
+            className="mt-2 flex items-start gap-2 rounded-lg border border-accent/30 bg-accent/10 px-3 py-2 text-sm text-text"
+            role="alert"
+          >
+            <i
+              className="fa-solid fa-circle-exclamation mt-0.5 shrink-0 text-accent"
+              aria-hidden="true"
+            ></i>
+            <p className="whitespace-nowrap leading-snug">{message}</p>
+          </div>
+        )}
       </div>
     </div>
   );
