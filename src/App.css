@@ -267,7 +267,7 @@
     @apply mt-2 flex items-center justify-end gap-2;
   }
 
-  /* Libro sin stock: portada apagada, etiqueta "Agotado" y botón deshabilitado */
+  /* Libro sin stock: portada apagada y etiqueta "Agotado" */
   .book-card--sold-out .book-card__img {
     @apply opacity-60 grayscale;
   }
@@ -276,9 +276,12 @@
     @apply mr-auto rounded-full bg-accent/10 px-2 py-0.5 text-xs font-medium text-accent;
   }
 
+  /* El enunciado solo permite añadir al carrito desde la vista del libro:
+     el botón de añadir al carrito de la tarjeta está comentado en BookCard.jsx.
   .book-card__cart-btn {
     @apply disabled:cursor-not-allowed disabled:active:scale-100;
   }
+  */
 
   /* ============================================================
      Carrito

@@ -1,10 +1,13 @@
 import { Link } from "react-router";
-import { Button } from "../Button";
-import { useCart } from "../../hooks/useCart";
+// El enunciado solo permite añadir al carrito desde la vista del libro (BookDetailPage),
+// así que el botón de añadir al carrito de la tarjeta queda desactivado (comentado).
+// import { Button } from "../Button";
+// import { useCart } from "../../hooks/useCart";
 
 export const BookCard = ({ id, title, author, price, imageUrl, stock }) => {
-  const { addToCart } = useCart();
-  const book = { id, title, author, price, imageUrl, stock };
+  // El enunciado solo permite añadir al carrito desde la vista del libro.
+  // const { addToCart } = useCart();
+  // const book = { id, title, author, price, imageUrl, stock };
   const isSoldOut = stock <= 0;
 
   return (
@@ -22,6 +25,7 @@ export const BookCard = ({ id, title, author, price, imageUrl, stock }) => {
       </Link>
       <div className="book-card__actions">
         {isSoldOut && <span className="book-card__sold-out">Agotado</span>}
+        {/* El enunciado solo permite añadir al carrito desde la vista del libro.
         <Button
           variant="iconSm"
           aria-label={
@@ -35,6 +39,7 @@ export const BookCard = ({ id, title, author, price, imageUrl, stock }) => {
         >
           <i className="fa-solid fa-cart-plus" aria-hidden="true"></i>
         </Button>
+        */}
       </div>
     </div>
   );
