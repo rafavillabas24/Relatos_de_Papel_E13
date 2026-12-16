@@ -13,12 +13,13 @@ export const Button = ({
   children,
   variant = "primary",
   onClick,
+  className = "",
   ...props
 }) => {
   return (
     <button
       type="button"
-      className={`inline-flex items-center justify-center gap-2 cursor-pointer transition active:scale-95 ${variants[variant]}`}
+      className={`inline-flex items-center justify-center gap-2 cursor-pointer transition active:scale-95 ${variants[variant]} ${className}`}
       onClick={onClick}
       {...props}
     >

@@ -21,7 +21,7 @@ export const BookCover = ({ src, alt, className = "", loading = "lazy" }) => {
       )}
 
       {status === "error" ? (
-        <div className="absoluteflex flex-col items-center justify-center gap-2 text-text/40 p-3">
+        <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 text-text/40 p-3">
           <span className="text-3xl">📖</span>
           <span className="text-xs text-center">Portada no disponible</span>
         </div>

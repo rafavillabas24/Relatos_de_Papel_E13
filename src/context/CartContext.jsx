@@ -83,7 +83,8 @@ export const CartProvider = ({ children }) => {
         });
     };
 
-    const addToCart = (book) => {
+    // quantity: unidades a añadir (por defecto 1)
+    const addToCart = (book, quantity = 1) => {
         const catalogBook = catalogBooks.find((item) => item.id === book.id);
         const stock = catalogBook?.stock ?? book.stock;
         const existingItem = items.find((item) => item.id === book.id);
@@ -106,7 +107,8 @@ export const CartProvider = ({ children }) => {
             return;
         }
 
-        if (existingItem && existingItem.quantity >= stock) {
+        // Lo que ya hay en el carrito más lo que se quiere añadir no puede superar el stock
+        if ((existingItem?.quantity ?? 0) + quantity > stock) {
             setBookCartMessage(
                 book.id,
                 "No hay más stock.",
@@ -120,16 +122,17 @@ export const CartProvider = ({ children }) => {
             if (currentItem) {
                 return currentItems.map((item) =>
                     item.id === book.id
-                        ? { ...item, stock, quantity: item.quantity + 1 }
+                        ? { ...item, stock, quantity: item.quantity + quantity }
                         : item,
                 );
             }
 
             return [
                 ...currentItems,
-                { ...(catalogBook ?? {}), ...book, stock, quantity: 1 },
+                { ...(catalogBook ?? {}), ...book, stock, quantity },
             ];
         });
+        return true;
     };
 
     const decreaseQuantity = (bookId) => {

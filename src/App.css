@@ -19,3 +19,8 @@
   --color-border: #e3dfd3;
   --color-accent: #a66b4f;
 }
+
+/* Márgenes laterales comunes de las páginas y secciones */
+@utility page-px {
+  @apply px-10 sm:px-14 md:px-24 lg:px-30 xl:px-40;
+}

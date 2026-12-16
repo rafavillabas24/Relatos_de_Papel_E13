@@ -19,7 +19,7 @@ export const CatalogPage = () => {
     : books;
 
   return (
-    <div className="flex flex-col gap-8 px-10 sm:px-14 md:px-24 lg:px-30 xl:px-40 py-12">
+    <div className="flex flex-col gap-8 page-px py-12">
       <header className="mx-4 border-b border-text/10 pb-4">
         <h1 className="text-3xl sm:text-4xl font-serif text-text">
           {categoria ?? "Catálogo"}
