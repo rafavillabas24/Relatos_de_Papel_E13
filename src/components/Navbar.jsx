@@ -1,11 +1,16 @@
 import { Button } from "./Button";
 import { SearchBar } from "./SearchBar";
-import { Link } from "react-router";
+import { Link, useNavigate } from "react-router";
 import logo from "../assets/logo.jpg";
 import { useCart } from "../hooks/useCart";
+import { useAuth } from "../hooks/useAuth";
+import { LoginButton } from "./auth/LoginButton";
+import { ProfileButton } from "./profile/ProfileButton";
 
 export const Navbar = () => {
   const { toggleCart, items } = useCart();
+  const { user, isAuthenticated } = useAuth();
+  const navigate = useNavigate();
 
   const cartItemCount = items.reduce(
     (total, item) => total + item.quantity,
@@ -13,23 +18,23 @@ export const Navbar = () => {
   );
 
   return (
-    <nav className="flex items-center justify-between bg-background px-6 py-3">
-      <Link className="shrink-0" to="/">
-        <img
-          src={logo}
-          alt="Relatos de Papel"
-          className="h-12 w-auto mix-blend-multiply"
-        />
+    <nav className="navbar">
+      <Link className="navbar__brand" to="/">
+        <img src={logo} alt="Relatos de Papel" className="navbar__logo" />
       </Link>
 
-      <SearchBar onSearch={(query) => console.log(query)} />
+      <SearchBar
+        onSearch={(query) =>
+          navigate(//encodeURIComponent: Prepara la URL para la búsqueda, codificando caracteres especiales
+            query ? `/catalog?title=${encodeURIComponent(query)}` : "/catalog",
+          )
+        }
+      />
 
-      <div className="flex items-center gap-2">
-        <Button variant="icon" aria-label="Perfil">
-          <i className="fa-solid fa-user text-md"></i>
-        </Button>
+      <div className="navbar__actions">
+        {isAuthenticated ? <ProfileButton user={user} /> : <LoginButton />}
 
-        <div className="relative">
+        <div className="navbar__cart">
           <Button
             variant="icon"
             aria-label={`Carrito, ${cartItemCount} ${
@@ -38,16 +43,10 @@ export const Navbar = () => {
             data-cart-toggle
             onClick={toggleCart}
           >
-            <i
-              className="fa-solid fa-cart-shopping text-md"
-              aria-hidden="true"
-            ></i>
+            <i className="fa-solid fa-cart-shopping" aria-hidden="true"></i>
           </Button>
           {cartItemCount > 0 && (
-            <span
-              className="pointer-events-none absolute -right-1 -top-1 flex h-5 min-w-5 items-center justify-center rounded-full border-2 border-background bg-primary px-1 text-xs font-bold leading-none text-white"
-              aria-hidden="true"
-            >
+            <span className="navbar__badge" aria-hidden="true">
               {cartItemCount}
             </span>
           )}

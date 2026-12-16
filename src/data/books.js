@@ -21,7 +21,7 @@ export const books = [
     "imageUrl": "https://covers.openlibrary.org/b/id/15155833-L.jpg",
     "isbn": "9788884516107",
     "publisher": "Bloomsbury Childrens",
-    "stock": 14
+    "stock": 0 //Probar mensaje de "Agotado" en BookDetailPage.jsx
   },
   {
     "id": 3,

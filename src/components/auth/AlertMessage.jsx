@@ -1,16 +1,13 @@
 export const AlertMessage = ({ title, children }) => {
   return (
-    <div
-      role="alert"
-      className="flex gap-3 rounded-lg border border-accent bg-accent/10 px-4 py-3 text-text starting:opacity-0 transition-opacity duration-300"
-    >
+    <div role="alert" className="alert alert--strong alert--animated">
       <i
-        className="fa-solid fa-circle-exclamation mt-0.5 text-accent"
+        className="fa-solid fa-circle-exclamation alert__icon"
         aria-hidden="true"
       ></i>
       <div>
-        <p className="font-bold text-accent">{title}</p>
-        <p className="text-sm">{children}</p>
+        <p className="alert__title">{title}</p>
+        <p className="alert__text">{children}</p>
       </div>
     </div>
   );
