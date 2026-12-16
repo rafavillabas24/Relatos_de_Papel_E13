@@ -13,23 +13,19 @@ export const Navbar = () => {
   );
 
   return (
-    <nav className="flex items-center justify-between bg-background px-6 py-3">
-      <Link className="shrink-0" to="/">
-        <img
-          src={logo}
-          alt="Relatos de Papel"
-          className="h-12 w-auto mix-blend-multiply"
-        />
+    <nav className="navbar">
+      <Link className="navbar__brand" to="/">
+        <img src={logo} alt="Relatos de Papel" className="navbar__logo" />
       </Link>
 
       <SearchBar onSearch={(query) => console.log(query)} />
 
-      <div className="flex items-center gap-2">
+      <div className="navbar__actions">
         <Button variant="icon" aria-label="Perfil">
-          <i className="fa-solid fa-user text-md"></i>
+          <i className="fa-solid fa-user"></i>
         </Button>
 
-        <div className="relative">
+        <div className="navbar__cart">
           <Button
             variant="icon"
             aria-label={`Carrito, ${cartItemCount} ${
@@ -38,16 +34,10 @@ export const Navbar = () => {
             data-cart-toggle
             onClick={toggleCart}
           >
-            <i
-              className="fa-solid fa-cart-shopping text-md"
-              aria-hidden="true"
-            ></i>
+            <i className="fa-solid fa-cart-shopping" aria-hidden="true"></i>
           </Button>
           {cartItemCount > 0 && (
-            <span
-              className="pointer-events-none absolute -right-1 -top-1 flex h-5 min-w-5 items-center justify-center rounded-full border-2 border-background bg-primary px-1 text-xs font-bold leading-none text-white"
-              aria-hidden="true"
-            >
+            <span className="navbar__badge" aria-hidden="true">
               {cartItemCount}
             </span>
           )}

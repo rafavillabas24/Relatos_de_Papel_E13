@@ -12,17 +12,17 @@ export const BookDetailPage = () => {
 
   if (loading) {
     return (
-      <div className="flex items-center justify-center h-screen">
-        <div className="w-8 h-8 rounded-full border-4 border-gray-300 border-t-primary animate-spin" />
+      <div className="page-loader">
+        <div className="spinner" />
       </div>
     );
   }
 
   if (!book) {
     return (
-      <div className="flex flex-col items-start gap-4 page-px py-12">
-        <h1 className="text-3xl font-serif">Libro no encontrado</h1>
-        <Link to="/catalogo" className="text-primary underline">
+      <div className="not-found">
+        <h1 className="page-title">Libro no encontrado</h1>
+        <Link to="/catalogo" className="link">
           Ir al catálogo
         </Link>
       </div>
@@ -62,46 +62,46 @@ const BookDetail = ({ book }) => {
   };
 
   return (
-    <div className="flex flex-col gap-6 page-px py-12">
+    <div className="book-detail">
       <button
         type="button"
         onClick={goBack}
-        className="self-start cursor-pointer text-sm text-text underline underline-offset-2 hover:text-primary"
+        className="book-detail__back"
       >
-        <i className="fa-solid fa-chevron-left mr-1 text-xs" aria-hidden="true"></i>
+        <i className="fa-solid fa-chevron-left book-detail__back-icon" aria-hidden="true"></i>
         Volver a los resultados
       </button>
 
-      <div className="grid grid-cols-1 gap-10 md:grid-cols-[14rem_1fr]">
+      <div className="book-detail__layout">
         {/* Portada */}
         <BookCover
           src={book.imageUrl}
           alt={`Portada de ${book.title}`}
           loading="eager"
-          className="w-56 self-start"
+          className="book-detail__cover"
         />
 
         {/* Información y compra */}
-        <section className="flex flex-col gap-5">
+        <section className="book-detail__info">
           <div>
-            <h1 className="text-3xl sm:text-4xl font-serif text-text">
+            <h1 className="page-title page-title--lg">
               {book.title}
             </h1>
-            <p className="mt-1 text-lg text-text/75">{book.author}</p>
-            <p className="mt-1 text-sm text-text-muted">
+            <p className="book-detail__author">{book.author}</p>
+            <p className="book-detail__meta">
               {book.genre} · {book.publisher}
               {book.isbn && ` · ISBN ${book.isbn}`}
             </p>
           </div>
 
-          <p className="text-2xl font-bold text-text">
+          <p className="book-detail__price">
             {book.price.toFixed(2)} €
           </p>
 
-          <p className="max-w-prose text-text/85">{book.description}</p>
+          <p className="book-detail__description">{book.description}</p>
 
           <p
-            className={`text-sm font-medium ${isSoldOut ? "text-accent" : "text-primary"}`}
+            className={`book-detail__stock ${isSoldOut ? "book-detail__stock--sold-out" : ""}`}
           >
             {stockText}
           </p>
@@ -111,15 +111,15 @@ const BookDetail = ({ book }) => {
               {/* Libro agotado: aviso y botón deshabilitado */}
               <div
                 role="status"
-                className="flex items-start gap-3 rounded-lg border border-accent/30 bg-accent/10 px-4 py-3"
+                className="alert"
               >
                 <i
-                  className="fa-solid fa-circle-exclamation mt-1 text-accent"
+                  className="fa-solid fa-circle-exclamation alert__icon"
                   aria-hidden="true"
                 ></i>
                 <div>
-                  <p className="font-bold">Este libro está agotado</p>
-                  <p className="text-sm text-text/85">
+                  <p className="book-detail__alert-title">Este libro está agotado</p>
+                  <p className="book-detail__alert-text">
                     No se puede añadir al carrito. Vuelve a consultarlo más tarde.
                   </p>
                 </div>
@@ -128,25 +128,25 @@ const BookDetail = ({ book }) => {
               <button
                 type="button"
                 disabled
-                className="w-full sm:w-64 cursor-not-allowed rounded-lg border border-border px-4 py-3 font-medium text-text-muted"
+                className="book-detail__sold-out-btn"
               >
                 Agotado
               </button>
             </>
           ) : (
             <>
-              <div className="flex items-center gap-3">
-                <span className="text-sm text-text-muted">Cantidad</span>
+              <div className="book-detail__qty">
+                <span className="book-detail__qty-label">Cantidad</span>
                 <Button
                   variant="iconSm"
                   aria-label="Quitar uno"
                   onClick={() => setQuantity((q) => q - 1)}
                   disabled={quantity <= 1}
-                  className="border border-border"
+                  className="book-detail__qty-btn"
                 >
                   <i className="fa-solid fa-minus" aria-hidden="true"></i>
                 </Button>
-                <span className="w-6 text-center font-bold" aria-live="polite">
+                <span className="book-detail__qty-value" aria-live="polite">
                   {quantity}
                 </span>
                 <Button
@@ -154,7 +154,7 @@ const BookDetail = ({ book }) => {
                   aria-label="Añadir uno"
                   onClick={() => setQuantity((q) => q + 1)}
                   disabled={quantity >= available}
-                  className="border border-border"
+                  className="book-detail__qty-btn"
                 >
                   <i className="fa-solid fa-plus" aria-hidden="true"></i>
                 </Button>
@@ -163,7 +163,7 @@ const BookDetail = ({ book }) => {
               <Button
                 onClick={handleAddToCart}
                 disabled={available <= 0}
-                className="w-full sm:w-64 py-3 disabled:cursor-not-allowed disabled:opacity-50"
+                className="book-detail__cta"
               >
                 <i className="fa-solid fa-cart-plus" aria-hidden="true"></i>
                 {available <= 0
@@ -176,10 +176,10 @@ const BookDetail = ({ book }) => {
           {cartMessages[book.id] && (
             <p
               role="alert"
-              className="flex items-center gap-2 rounded-lg border border-accent/30 bg-accent/10 px-3 py-2 text-sm sm:w-fit"
+              className="alert alert--compact book-detail__cart-alert"
             >
               <i
-                className="fa-solid fa-circle-exclamation text-accent"
+                className="fa-solid fa-circle-exclamation alert__icon"
                 aria-hidden="true"
               ></i>
               {cartMessages[book.id]}

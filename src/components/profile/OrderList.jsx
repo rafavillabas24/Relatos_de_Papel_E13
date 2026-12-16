@@ -53,19 +53,19 @@ export const OrderList = ({ userId }) => {
 
   return (
     <section>
-      <h2 className="mb-4 text-xl font-bold">Últimos pedidos</h2>
+      <h2 className="order-list__title">Últimos pedidos</h2>
 
       {booksLoading || isLoading ? (
-        <p className="text-text-muted">
-          <i className="fa-solid fa-spinner fa-spin mr-2" aria-hidden="true"></i>
+        <p className="order-list__status">
+          <i className="fa-solid fa-spinner fa-spin order-list__spinner" aria-hidden="true"></i>
           Cargando pedidos…
         </p>
       ) : userOrders.length === 0 ? (
-        <p className="rounded-xl border border-dashed border-border p-6 text-center text-text-muted">
+        <p className="order-list__empty">
           Todavía no has realizado ningún pedido.
         </p>
       ) : (
-        <div className="space-y-4">
+        <div className="order-list__items">
           {userOrders.map((order) => (
             <OrderItem key={order.id} {...order} />
           ))}

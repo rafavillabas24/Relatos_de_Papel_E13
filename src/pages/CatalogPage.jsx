@@ -9,8 +9,8 @@ export const CatalogPage = () => {
 
   if (loading) {
     return (
-      <div className="flex items-center justify-center h-screen">
-        <div className="w-8 h-8 rounded-full border-4 border-gray-300 border-t-primary animate-spin" />
+      <div className="page-loader">
+        <div className="spinner" />
       </div>
     );
   }
@@ -19,12 +19,12 @@ export const CatalogPage = () => {
     : books;
 
   return (
-    <div className="flex flex-col gap-8 page-px py-12">
-      <header className="mx-4 border-b border-text/10 pb-4">
-        <h1 className="text-3xl sm:text-4xl font-serif text-text">
+    <div className="catalog">
+      <header className="catalog__header">
+        <h1 className="page-title page-title--lg">
           {categoria ?? "Catálogo"}
         </h1>
-        <p className="mt-1 text-text/75">
+        <p className="catalog__count">
           {filteredBooks.length}{" "}
           {filteredBooks.length === 1
             ? "libro disponible"
@@ -33,9 +33,9 @@ export const CatalogPage = () => {
       </header>
 
       {filteredBooks.length === 0 ? (
-        <p className="text-text/75">No hay libros en esta categoría.</p>
+        <p className="catalog__empty">No hay libros en esta categoría.</p>
       ) : (
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4 sm:gap-6">
+        <div className="catalog__grid">
           {filteredBooks.map((book) => (
             <BookCard key={book.id} {...book} />
           ))}

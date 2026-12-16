@@ -22,42 +22,42 @@ export const ProfileCard = ({ user, onLogout }) => {
   ];
 
   return (
-    <section className="rounded-xl border border-border bg-surface p-6">
-      <div className="flex items-center gap-4">
+    <section className="profile-card">
+      <div className="profile-card__header">
         <div
-          className="flex size-16 shrink-0 items-center justify-center rounded-full bg-primary font-serif text-2xl font-black text-white"
+          className="profile-card__avatar"
           aria-hidden="true"
         >
           {getInitials(user.name)}
         </div>
-        <div className="min-w-0">
-          <h2 className="truncate text-xl font-bold">{user.name}</h2>
-          <p className="text-sm text-text-muted">
+        <div className="profile-card__identity">
+          <h2 className="profile-card__name">{user.name}</h2>
+          <p className="profile-card__since">
             Cliente desde {formatDate(user.memberSince)}
           </p>
         </div>
       </div>
 
-      <hr className="my-5 border-border" />
+      <hr className="profile-card__divider" />
 
-      <dl className="space-y-4">
+      <dl className="profile-card__details">
         {details.map(({ icon, label, value }) => (
-          <div key={label} className="flex gap-3">
+          <div key={label} className="profile-card__detail">
             <i
-              className={`fa-solid ${icon} mt-1 w-4 text-center text-primary`}
+              className={`fa-solid ${icon} profile-card__detail-icon`}
               aria-hidden="true"
             ></i>
-            <div className="min-w-0">
-              <dt className="text-xs uppercase tracking-wide text-text-muted">
+            <div className="profile-card__detail-body">
+              <dt className="profile-card__label">
                 {label}
               </dt>
-              <dd className="break-words">{value}</dd>
+              <dd className="profile-card__value">{value}</dd>
             </div>
           </div>
         ))}
       </dl>
 
-      <div className="mt-6 grid">
+      <div className="profile-card__actions">
         <Button onClick={onLogout}>
           <i className="fa-solid fa-right-from-bracket" aria-hidden="true"></i>
           Cerrar sesión

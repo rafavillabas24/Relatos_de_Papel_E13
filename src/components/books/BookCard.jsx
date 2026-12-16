@@ -7,22 +7,19 @@ export const BookCard = ({ id, title, author, price, imageUrl }) => {
   const book = { id, title, author, price, imageUrl };
 
   return (
-    <div className="flex w-full flex-col rounded-lg p-4">
-      {" "}
+    <div className="book-card">
       {/* envolver tarjeta en un div, para que link y button sean hermanos (para que no sean controles interactivos anidados) */}
-      <Link to={`/books/${id}`} className="group flex w-full flex-col">
+      <Link to={`/books/${id}`} className="book-card__link group">
         <img
           src={imageUrl}
           alt={`Portada de ${title}`}
-          className="aspect-2/3 w-full rounded-md object-cover transition group-hover:scale-105 group-hover:brightness-90"
+          className="book-card__img"
         />
-        <h3 className="mt-3 line-clamp-1 text-lg font-bold text-text">
-          {title}
-        </h3>
-        <p className="text-sm text-text/75">{author}</p>
-        <p className="mt-1 text-md font-medium text-text">€{price}</p>
+        <h3 className="book-card__title">{title}</h3>
+        <p className="book-card__author">{author}</p>
+        <p className="book-card__price">€{price}</p>
       </Link>
-      <div className="mt-2 flex justify-end">
+      <div className="book-card__actions">
         <Button
           variant="iconSm"
           aria-label={`Añadir ${title} al carrito`}

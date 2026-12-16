@@ -11,14 +11,14 @@ function App() {
 
   return (
     <CartProvider>
-      <div className="bg-background text-text min-h-screen flex flex-col">
+      <div className="app-shell">
         <Navbar
           title="Relatos de Papel"
           // setIsOpen={setIsCartOpen}
           // isOpen={isCartOpen}
         />
         <CartModal/>
-        <main className="grow">
+        <main className="app-main">
           <AppRouter />
         </main>
         <Footer />
