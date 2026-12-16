@@ -35,10 +35,10 @@ export const Modal = ({
       ref={ref}
       role="dialog"
       aria-label={title}
-      className={`fixed top-18 right-2 z-50 flex max-h-[calc(100vh-5rem)] flex-col overflow-hidden rounded-xl bg-surface/80 p-4 shadow-lg backdrop-blur-sm transition-all duration-300 ease-out starting:scale-95 starting:opacity-0 ${className}`}
+      className={`modal ${className}`}
     >
-      <div className="flex items-center justify-between">
-        <h2 className="text-lg font-bold">{title}</h2>
+      <div className="modal__header">
+        <h2 className="modal__title">{title}</h2>
         <Button
           variant="icon"
           aria-label={`Cerrar ${title.toLowerCase()}`}
@@ -48,7 +48,7 @@ export const Modal = ({
         </Button>
       </div>
 
-      <hr className="my-2 border-text/25" />
+      <hr className="modal__divider" />
 
       {children}
     </div>

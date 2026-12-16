@@ -2,7 +2,6 @@ import { useState } from "react";
 import { Link, useNavigate } from "react-router";
 import { Button } from "../Button";
 import { BookCover } from "../books";
-import heroImage from "../../assets/home/hero-img.jpg";
 
 export const Hero = ({ books }) => {
   // Posición aleatoria (0-1) fijada al montar, para que no cambie en cada render
@@ -13,15 +12,7 @@ export const Hero = ({ books }) => {
 
   return (
     // La imagen de fondo con su degradado se define en .hero (App.css)
-    <section
-      className="hero"
-      style={{
-        backgroundImage: `
-          linear-gradient(rgb(65 79 53 / 0.88), rgb(65 79 53 / 0.88)),
-          url(${heroImage})
-        `,
-      }}
-    >
+    <section className="hero">
       <div className="hero__inner">
         <div className="hero__grid">
           {/* Hero content */}
