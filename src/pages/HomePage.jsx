@@ -1,8 +1,7 @@
-import { Link } from "react-router";
-import { books } from "../data";
-import { Hero } from "../components/home";
-import { Section } from "../components/home";
 import { BookCard } from "../components/books";
+import { useBooks } from "../hooks/useBooks";
+import { Hero, Section } from "../components/home";
+import { Link } from "react-router";
 
 const categories = [
   { name: "Novela", icon: "fa-book" },
@@ -14,19 +13,24 @@ const categories = [
 ];
 
 export const HomePage = () => {
+  const { books } = useBooks();
+
   return (
-    <div className="flex flex-col gap-12">
+    <div className="landing">
       {/* Hero */}
-      <Hero />
+      <Hero books={books} />
 
       {/* Libros destacados */}
       <Section
         title="Libros destacados"
         subtitle="Explora nuestra selección de libros más populares y recomendados."
       >
-        <div className="grid grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-6">
+        <div className="featured-grid">
           {books.slice(0, 5).map((book, index) => (
-            <div key={book.id} className={index >= 3 ? "hidden lg:block" : ""}>
+            <div
+              key={book.id}
+              className={index >= 3 ? "featured-grid__item--extra" : undefined}
+            >
               <BookCard {...book} />
             </div>
           ))}
@@ -38,20 +42,17 @@ export const HomePage = () => {
         title="Categorías"
         subtitle="Descubre libros por género y encuentra tu próxima lectura favorita."
       >
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
+        <div className="category-grid">
           {categories.map(({ name, icon }) => (
             <Link
               key={name}
-              to={`/catalogo?categoria=${name}`}
-              className="group flex flex-col items-center gap-3 rounded-xl   bg-surface px-4 py-6 text-center text-text transition hover:bg-primary hover:text-white hover:shadow-lg motion-reduce:transition-none"
+              to={`/catalog?category=${encodeURIComponent(name)}`}
+              className="category-card group"
             >
-              <span className="flex h-12 w-12 items-center justify-center rounded-full bg-primary/10 text-primary transition group-hover:bg-surface/80 group-hover:text-primary group-hover:shadow-sm motion-reduce:transition-none">
-                <i
-                  className={`fa-solid ${icon} text-xl`}
-                  aria-hidden="true"
-                ></i>
+              <span className="category-card__icon">
+                <i className={`fa-solid ${icon}`} aria-hidden="true"></i>
               </span>
-              <span className="text-sm font-semibold">{name}</span>
+              <span className="category-card__name">{name}</span>
             </Link>
           ))}
         </div>

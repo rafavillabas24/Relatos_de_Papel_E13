@@ -1,23 +1,27 @@
 import { Button } from "./Button";
 import { SearchBar } from "./SearchBar";
-import { Link, useNavigate } from "react-router";
+import { Link, useNavigate, useSearchParams } from "react-router";
 import logo from "../assets/logo.jpg";
-import { useCart } from "../hooks/useCart";
-import { useAuth } from "../hooks/useAuth";
+import { useCart, useAuth } from "../hooks";
 import { LoginButton } from "./auth/LoginButton";
 import { ProfileButton } from "./profile/ProfileButton";
-
+import { CartModal } from "./cart/CartModal";
 export const Navbar = () => {
-  const { toggleCart, items } = useCart();
-  const { user, isAuthenticated } = useAuth();
   const navigate = useNavigate();
+
+  // cart
+  const { isCartOpen, toggleCart, closeCart, items } = useCart();
+  const cartItemCount = items.reduce((total, item) => total + item.quantity, 0);
+
+  // auth
+  const { user, isAuthenticated } = useAuth();
 
   // search
   const [searchParams] = useSearchParams();
-  const search = searchParams.get("search") ?? "";
+  const search = searchParams.get("title") ?? "";
 
   const handleSearch = (query) => {
-    navigate(query ? `/catalogo?search=${query}` : "/");
+    navigate(query ? `/catalog?title=${query}` : "/");
   };
 
   return (
@@ -26,14 +30,7 @@ export const Navbar = () => {
         <img src={logo} alt="Relatos de Papel" className="navbar__logo" />
       </Link>
 
-      <SearchBar
-        onSearch={(query) =>
-          navigate(
-            //encodeURIComponent: Prepara la URL para la búsqueda, codificando caracteres especiales
-            query ? `/catalog?title=${encodeURIComponent(query)}` : "/catalog",
-          )
-        }
-      />
+      <SearchBar key={search} defaultValue={search} onSearch={handleSearch} />
 
       <div className="navbar__actions">
         {isAuthenticated ? <ProfileButton user={user} /> : <LoginButton />}
@@ -57,16 +54,6 @@ export const Navbar = () => {
             </span>
           )}
         </div>
-
-        {/* user modal */}
-        <UserModal
-          isOpen={isUserOpen}
-          onClose={() => setIsUserOpen(false)}
-          user={user}
-          onLogout={() => {
-            logout();
-          }}
-        />
 
         {/* cart modal */}
         <CartModal isOpen={isCartOpen} onClose={() => closeCart()} />
