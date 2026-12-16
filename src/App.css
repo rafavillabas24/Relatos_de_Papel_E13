@@ -664,6 +664,11 @@
     @apply flex size-16 shrink-0 items-center justify-center rounded-full bg-primary font-serif text-2xl font-black text-white;
   }
 
+  /* Versión reducida para el botón de perfil de la navbar */
+  .profile-card__avatar--sm {
+    @apply size-9 text-sm;
+  }
+
   .profile-card__identity {
     @apply min-w-0;
   }

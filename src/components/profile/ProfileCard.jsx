@@ -1,12 +1,5 @@
 import { Button } from "../Button";
-
-const getInitials = (name) =>
-  name
-    .split(" ")
-    .slice(0, 2)
-    .map((part) => part[0])
-    .join("")
-    .toUpperCase();
+import { Avatar } from "./Avatar";
 
 const formatDate = (date) =>
   new Date(date).toLocaleDateString("es-ES", {
@@ -24,12 +17,7 @@ export const ProfileCard = ({ user, onLogout }) => {
   return (
     <section className="profile-card">
       <div className="profile-card__header">
-        <div
-          className="profile-card__avatar"
-          aria-hidden="true"
-        >
-          {getInitials(user.name)}
-        </div>
+        <Avatar name={user.name} />
         <div className="profile-card__identity">
           <h2 className="profile-card__name">{user.name}</h2>
           <p className="profile-card__since">

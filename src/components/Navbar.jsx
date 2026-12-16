@@ -4,10 +4,12 @@ import { Link, useNavigate } from "react-router";
 import logo from "../assets/logo.jpg";
 import { useCart } from "../hooks/useCart";
 import { useAuth } from "../hooks/useAuth";
+import { LoginButton } from "./auth/LoginButton";
+import { ProfileButton } from "./profile/ProfileButton";
 
 export const Navbar = () => {
   const { toggleCart, items } = useCart();
-  const { isAuthenticated } = useAuth();
+  const { user, isAuthenticated } = useAuth();
   const navigate = useNavigate();
 
   const cartItemCount = items.reduce(
@@ -30,9 +32,7 @@ export const Navbar = () => {
       />
 
       <div className="navbar__actions">
-        <Button onClick={() => navigate(isAuthenticated ? "/profile" : "/login")} variant="icon" aria-label="Perfil">
-          <i className="fa-solid fa-user"></i>
-        </Button>
+        {isAuthenticated ? <ProfileButton user={user} /> : <LoginButton />}
 
         <div className="navbar__cart">
           <Button
