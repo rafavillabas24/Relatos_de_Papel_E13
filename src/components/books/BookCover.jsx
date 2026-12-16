@@ -1,11 +1,14 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 
 export const BookCover = ({ src, alt, className = "", loading = "lazy" }) => {
   const [status, setStatus] = useState("loading");
+  const [prevSrc, setPrevSrc] = useState(src);
 
-  useEffect(() => {
+  // Reiniciar el estado durante el render cuando cambia la imagen
+  if (src !== prevSrc) {
+    setPrevSrc(src);
     setStatus("loading");
-  }, [src]);
+  }
 
   return (
     <div className={`book-cover ${className}`}>
