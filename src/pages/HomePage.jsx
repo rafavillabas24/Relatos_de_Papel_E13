@@ -1,7 +1,7 @@
 import { Link } from "react-router";
 import { books } from "../data";
-import { Hero } from "../components/landing";
-import { Section } from "../components/landing";
+import { Hero } from "../components/home";
+import { Section } from "../components/home";
 import { BookCard } from "../components/books";
 
 const categories = [
@@ -13,7 +13,7 @@ const categories = [
   { name: "Historia", icon: "fa-landmark" },
 ];
 
-export const LandingPage = () => {
+export const HomePage = () => {
   return (
     <div className="flex flex-col gap-12">
       {/* Hero */}
@@ -42,7 +42,7 @@ export const LandingPage = () => {
           {categories.map(({ name, icon }) => (
             <Link
               key={name}
-              to={`/catalogo?categoria=${encodeURIComponent(name)}`}
+              to={`/catalogo?categoria=${name}`}
               className="group flex flex-col items-center gap-3 rounded-xl   bg-surface px-4 py-6 text-center text-text transition hover:bg-primary hover:text-white hover:shadow-lg motion-reduce:transition-none"
             >
               <span className="flex h-12 w-12 items-center justify-center rounded-full bg-primary/10 text-primary transition group-hover:bg-surface/80 group-hover:text-primary group-hover:shadow-sm motion-reduce:transition-none">

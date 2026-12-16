@@ -1,7 +1,8 @@
 import {
   ProfilePage,
   LoginPage,
-  LandingPage,
+  HomePage,
+  // LandingPage,
   BookDetailPage,
   CatalogPage,
   CheckoutPage,
@@ -10,7 +11,11 @@ import {
 export const routes = [
   {
     path: "/",
-    element: <LandingPage />,
+    element: <HomePage />,
+  },
+  {
+    path: "/home",
+    element: <HomePage />,
   },
   {
     path: "/login",

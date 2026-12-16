@@ -1,13 +1,13 @@
 import { BookDetailPage } from "./BookDetailPage";
 import { CheckoutPage } from "./CheckoutPage";
-import { LandingPage } from "./LandingPage";
+import { HomePage } from "./HomePage";
 import { LoginPage } from "./LoginPage";
 import { ProfilePage } from "./ProfilePage";
 import { CatalogPage } from "./CatalogPage";
 export {
   BookDetailPage,
   CheckoutPage,
-  LandingPage,
+  HomePage,
   LoginPage,
   ProfilePage,
   CatalogPage,

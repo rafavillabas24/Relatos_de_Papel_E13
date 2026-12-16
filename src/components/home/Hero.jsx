@@ -3,7 +3,7 @@ import { useNavigate } from "react-router";
 import { Button } from "../Button";
 import { BookCover } from "../books";
 import { books } from "../../data";
-import heroImage from "../../assets/landing/hero-img.jpg";
+import heroImage from "../../assets/home/hero-img.jpg";
 
 const getRandomBooks = () => {
   const start = Math.floor(Math.random() * (books.length - 2));
