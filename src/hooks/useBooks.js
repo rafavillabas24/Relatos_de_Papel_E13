@@ -28,8 +28,8 @@ export function useBooks() {
         setLoading(false);
       } 
       catch (err) {
-        console.log("Error en petición HTTP:", err.message);
-        console.log("Cargando datos de respaldo de libros");
+        // console.log("Error en petición HTTP:", err.message);
+        // console.log("Cargando datos de respaldo de libros");
 
         // Cargar datos de respaldo con un pequeño delay para simular carga
         setTimeout(() => {

@@ -15,9 +15,10 @@ export const LoginPage = () => {
         <h1 className="page-title page-title--heavy">
           Inicia sesión para continuar
         </h1>
-        <p className="page-lead">
+        <br />
+        {/* <p className="page-lead">
           Tu carrito se conserva mientras inicias sesión.
-        </p>
+        </p> */}
         <LoginForm />
       </section>
 
