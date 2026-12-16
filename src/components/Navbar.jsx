@@ -1,11 +1,12 @@
 import { Button } from "./Button";
 import { SearchBar } from "./SearchBar";
-import { Link } from "react-router";
+import { Link, useNavigate } from "react-router";
 import logo from "../assets/logo.jpg";
 import { useCart } from "../hooks/useCart";
 
 export const Navbar = () => {
   const { toggleCart, items } = useCart();
+  const navigate = useNavigate();
 
   const cartItemCount = items.reduce(
     (total, item) => total + item.quantity,
@@ -18,7 +19,13 @@ export const Navbar = () => {
         <img src={logo} alt="Relatos de Papel" className="navbar__logo" />
       </Link>
 
-      <SearchBar onSearch={(query) => console.log(query)} />
+      <SearchBar
+        onSearch={(query) =>
+          navigate(//encodeURIComponent: Prepara la URL para la búsqueda, codificando caracteres especiales
+            query ? `/catalogo?titulo=${encodeURIComponent(query)}` : "/catalogo",
+          )
+        }
+      />
 
       <div className="navbar__actions">
         <Button variant="icon" aria-label="Perfil">
