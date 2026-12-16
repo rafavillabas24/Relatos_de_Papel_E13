@@ -26,7 +26,7 @@ export const Hero = ({ books }) => {
 
             <Button
               text="Explorar libros"
-              onClick={() => navigate("/catalogo")}
+              onClick={() => navigate("/catalog")}
               variant="secondary"
             />
           </div>

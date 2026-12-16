@@ -22,7 +22,7 @@ export const Navbar = () => {
       <SearchBar
         onSearch={(query) =>
           navigate(//encodeURIComponent: Prepara la URL para la búsqueda, codificando caracteres especiales
-            query ? `/catalogo?titulo=${encodeURIComponent(query)}` : "/catalogo",
+            query ? `/catalog?title=${encodeURIComponent(query)}` : "/catalog",
           )
         }
       />

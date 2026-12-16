@@ -22,7 +22,7 @@ export const BookDetailPage = () => {
     return (
       <div className="not-found">
         <h1 className="page-title">Libro no encontrado</h1>
-        <Link to="/catalogo" className="link">
+        <Link to="/catalog" className="link">
           Ir al catálogo
         </Link>
       </div>
@@ -53,7 +53,7 @@ const BookDetail = ({ book }) => {
 
   // Si se entró directamente a la URL no hay página anterior: se va al catálogo
   const goBack = () =>
-    location.key === "default" ? navigate("/catalogo") : navigate(-1);
+    location.key === "default" ? navigate("/catalog") : navigate(-1);
 
   // Añade la cantidad elegida y abre el CartModal con el carrito actualizado
   const handleAddToCart = () => {

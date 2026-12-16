@@ -25,7 +25,7 @@ export const routes = [
     element: <BookDetailPage />,
   },
   {
-    path: "/catalogo",
+    path: "/catalog",
     element: <CatalogPage />,
   },
   {

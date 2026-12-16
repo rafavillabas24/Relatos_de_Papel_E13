@@ -47,7 +47,7 @@ export const LandingPage = () => {
           {categories.map(({ name, icon }) => (
             <Link
               key={name}
-              to={`/catalogo?categoria=${encodeURIComponent(name)}`}
+              to={`/catalog?category=${encodeURIComponent(name)}`}
               className="category-card group"
             >
               <span className="category-card__icon">
