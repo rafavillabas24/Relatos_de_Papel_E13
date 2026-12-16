@@ -1,13 +1,41 @@
 import { createContext, useEffect, useState, useCallback } from "react";
-import { books as catalogBooks } from "../data/books";
+import { useBooks } from "../hooks/useBooks";
 
 const CART_STORAGE_KEY = "relatos-de-papel-cart";
+
+// Ajusta los libros del carrito al catálogo: actualiza el stock y limita la cantidad
+const syncItemsWithCatalog = (items, catalogBooks) =>
+    items.flatMap((item) => {
+        if (!item || typeof item !== "object") return [];
+
+        const catalogBook = catalogBooks.find(
+            (book) => book.id === item.id,
+        );
+
+        if (!catalogBook || !Number.isInteger(catalogBook.stock)) {
+            return [item];
+        }
+
+        const quantity = Math.min(item.quantity, catalogBook.stock);
+
+        if (!Number.isInteger(quantity) || quantity <= 0) return [];
+
+        return [
+            {
+                ...catalogBook,
+                ...item,
+                stock: catalogBook.stock,
+                quantity,
+            },
+        ];
+    });
 
 export const CartContext = createContext(null);
 
 export const CartProvider = ({ children }) => {
     const [isCartOpen, setIsCartOpen] = useState(false);
-        
+    const { books: catalogBooks } = useBooks();
+
     const [items, setItems] = useState(() => {
         try {
             const savedItems = localStorage.getItem(CART_STORAGE_KEY);
@@ -20,37 +48,22 @@ export const CartProvider = ({ children }) => {
             throw new Error("El contenido guardado del carrito no es una lista.");
             }
 
-            return parsedItems.flatMap((item) => {
-                if (!item || typeof item !== "object") return [];
-
-                const catalogBook = catalogBooks.find(
-                    (book) => book.id === item.id,
-                );
-
-                if (!catalogBook || !Number.isInteger(catalogBook.stock)) {
-                    return [item];
-                }
-
-                const quantity = Math.min(item.quantity, catalogBook.stock);
-
-                if (!Number.isInteger(quantity) || quantity <= 0) return [];
-
-                return [
-                    {
-                        ...catalogBook,
-                        ...item,
-                        stock: catalogBook.stock,
-                        quantity,
-                    },
-                ];
-            });
+            // El catálogo todavía no ha cargado: se sincroniza más abajo
+            return syncItemsWithCatalog(parsedItems, []);
         } catch (error) {
             console.error("No se pudo recuperar el carrito guardado:", error);
             return [];
         }
     });
     const [cartMessages, setCartMessages] = useState({});
-    
+
+    // Cuando llega el catálogo, se sincroniza el carrito guardado con él (una vez por catálogo)
+    const [syncedCatalog, setSyncedCatalog] = useState(null);
+    if (catalogBooks.length > 0 && syncedCatalog !== catalogBooks) {
+        setSyncedCatalog(catalogBooks);
+        setItems((currentItems) => syncItemsWithCatalog(currentItems, catalogBooks));
+    }
+
     useEffect(() => {
         localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(items));
     }, [items]);

@@ -1,21 +1,11 @@
 import { useSearchParams } from "react-router";
-import { books } from "../data/books";
 import { BookCard } from "../components/books/BookCard";
-import { useState, useEffect } from "react";
+import { useBooks } from "../hooks/useBooks";
 
 export const CatalogPage = () => {
-  const [loading, setLoading] = useState(true);
+  const { books, loading } = useBooks();
   const [searchParams] = useSearchParams();
   const categoria = searchParams.get("categoria");
-
-  useEffect(() => {
-    setLoading(true);
-    const timer = setTimeout(() => {
-      setLoading(false);
-    }, 800); // Simula un retraso de 800 ms
-
-    return () => clearTimeout(timer);
-  }, [categoria]);
 
   if (loading) {
     return (

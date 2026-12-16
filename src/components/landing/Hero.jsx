@@ -2,16 +2,13 @@ import { useState } from "react";
 import { useNavigate } from "react-router";
 import { Button } from "../Button";
 import { BookCover } from "../books/BookCover";
-import { books } from "../../data/books";
 import heroImage from "../../assets/landing/hero-img.jpg";
 
-const getRandomBooks = () => {
-  const start = Math.floor(Math.random() * (books.length - 2));
-  return books.slice(start, start + 3);
-};
-
-export const Hero = () => {
-  const [heroBooks] = useState(getRandomBooks);
+export const Hero = ({ books }) => {
+  // Posición aleatoria (0-1) fijada al montar, para que no cambie en cada render
+  const [randomStart] = useState(Math.random);
+  const start = Math.floor(randomStart * Math.max(books.length - 2, 0));
+  const heroBooks = books.slice(start, start + 3);
   const navigate = useNavigate();
 
   return (

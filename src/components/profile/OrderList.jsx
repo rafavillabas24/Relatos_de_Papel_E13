@@ -1,12 +1,12 @@
 import { useEffect, useState } from "react";
 import { OrderItem } from "./OrderItem";
 import { orders } from "../../data/mockData";
-import { books } from "../../data/books";
+import { useBooks } from "../../hooks/useBooks";
 
 const MAX_ORDERS = 5;
 
 // Simula una petición al back-end: últimos pedidos del usuario con sus libros.
-const fetchLastOrders = (userId) =>
+const fetchLastOrders = (userId, books) =>
   new Promise((resolve) => {
     setTimeout(() => {
       const result = orders
@@ -33,10 +33,14 @@ const fetchLastOrders = (userId) =>
 export const OrderList = ({ userId }) => {
   const [userOrders, setUserOrders] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
+  const { books, loading: booksLoading } = useBooks();
 
   useEffect(() => {
+    // Los pedidos necesitan los libros para mostrar sus datos y calcular el total
+    if (booksLoading) return;
+
     let ignore = false;
-    fetchLastOrders(userId).then((data) => {
+    fetchLastOrders(userId, books).then((data) => {
       if (!ignore) {
         setUserOrders(data);
         setIsLoading(false);
@@ -45,13 +49,13 @@ export const OrderList = ({ userId }) => {
     return () => {
       ignore = true;
     };
-  }, [userId]);
+  }, [userId, books, booksLoading]);
 
   return (
     <section>
       <h2 className="mb-4 text-xl font-bold">Últimos pedidos</h2>
 
-      {isLoading ? (
+      {booksLoading || isLoading ? (
         <p className="text-text-muted">
           <i className="fa-solid fa-spinner fa-spin mr-2" aria-hidden="true"></i>
           Cargando pedidos…

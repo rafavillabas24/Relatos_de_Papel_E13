@@ -1,5 +1,5 @@
 import { BookCard } from "../components/books/BookCard";
-import { books } from "../data/books";
+import { useBooks } from "../hooks/useBooks";
 import { Hero } from "../components/landing/Hero";
 import { Section } from "../components/landing/Section";
 import { Link } from "react-router";
@@ -14,10 +14,12 @@ const categories = [
 ];
 
 export const LandingPage = () => {
+  const { books } = useBooks();
+
   return (
     <div className="flex flex-col gap-12">
       {/* Hero */}
-      <Hero />
+      <Hero books={books} />
 
       {/* Libros destacados */}
       <Section
