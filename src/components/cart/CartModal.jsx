@@ -17,8 +17,9 @@ export const CartModal = ({ isOpen, onClose }) => {
       isOpen={isOpen}
       onClose={onClose}
       title="Carrito"
-      ignoreSelector="[data-cart-toggle]"
-      className="w-85"
+      // Botones de "añadir al carrito": el modal sigue abierto y solo se actualiza
+      ignoreSelector="[data-cart-toggle], [data-keep-cart-open]"
+      className="cart-modal"
     >
       {items.length === 0 ? (
         <div className="cart-modal__empty">

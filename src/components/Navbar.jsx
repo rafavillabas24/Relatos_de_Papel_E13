@@ -21,7 +21,10 @@ export const Navbar = () => {
   const search = searchParams.get("title") ?? "";
 
   const handleSearch = (query) => {
-    navigate(query ? `/catalog?title=${query}` : "/");
+    // encodeURIComponent: codifica los caracteres especiales para la URL
+    navigate(
+      query ? `/catalog?title=${encodeURIComponent(query)}` : "/catalog",
+    );
   };
 
   return (

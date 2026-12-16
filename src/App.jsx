@@ -3,7 +3,6 @@ import "./App.css";
 import { AppRouter } from "./routes/AppRouter";
 import { Navbar } from "./components/Navbar";
 import { Footer } from "./components/Footer";
-import { CartModal } from "./components/cart/CartModal";
 import {CartProvider} from "./context/CartContext";
 
 function App() {
@@ -17,7 +16,6 @@ function App() {
           // setIsOpen={setIsCartOpen}
           // isOpen={isCartOpen}
         />
-        <CartModal/>
         <main className="app-main">
           <AppRouter />
         </main>

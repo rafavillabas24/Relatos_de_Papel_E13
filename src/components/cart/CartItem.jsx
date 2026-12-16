@@ -15,7 +15,7 @@ export const CartItem = ({
   const lineSubtotal = price * quantity;
   return (
     <div className="cart-item">
-      <img src={imageUrl} className="cart-item__img" />
+      <BookCover src={imageUrl} alt={title} className="cart-item__cover" />
       <div className="cart-item__body">
         <h3 className="cart-item__title">{title}</h3>
         <p className="cart-item__meta">{author}</p>
