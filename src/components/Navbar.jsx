@@ -29,7 +29,7 @@ export const Navbar = () => {
 
   return (
     <nav className="navbar">
-      <Link className="navbar__brand" to="/">
+      <Link className="navbar__brand" to="/home">
         <img src={logo} alt="Relatos de Papel" className="navbar__logo" />
       </Link>
 
