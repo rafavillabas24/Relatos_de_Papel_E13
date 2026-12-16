@@ -2,5 +2,5 @@ import { OrderItem } from "./OrderItem";
 import { OrderList } from "./OrderList";
 import { ProfileCard } from "./ProfileCard";
 import { UserModal } from "./UserModal";
-
-export { OrderItem, OrderList, ProfileCard, UserModal };
+import { Avatar } from "./Avatar";
+export { OrderItem, OrderList, ProfileCard, UserModal, Avatar };

@@ -231,7 +231,7 @@
   }
 
   .book-cover__img {
-    @apply absolute inset-0 h-full w-full object-contain opacity-0 transition-opacity duration-500;
+    @apply absolute inset-0 h-full w-full object-cover opacity-0 transition-opacity duration-500;
   }
 
   .book-cover__img--loaded {
@@ -419,6 +419,42 @@
 
   .hero__cover {
     @apply shadow-xl;
+  }
+
+  .landing-page {
+    @apply flex min-h-screen flex-col items-center justify-center gap-8 bg-background px-6 py-10 text-center text-text;
+  }
+
+  .landing-page__logo-link {
+    @apply block;
+  }
+
+  .landing-page__logo {
+    @apply h-16 w-auto;
+  }
+
+  .landing-page__content {
+    @apply flex max-w-2xl flex-col items-center gap-5;
+  }
+
+  .landing-page__eyebrow {
+    @apply text-sm font-bold tracking-widest text-primary uppercase;
+  }
+
+  .landing-page__title {
+    @apply font-serif text-4xl leading-tight sm:text-5xl;
+  }
+
+  .landing-page__text {
+    @apply max-w-xl leading-relaxed text-text-muted;
+  }
+
+  .landing-page__featured-text {
+    @apply text-text/75 font-serif text-xl;
+  }
+
+  .landing-page__featured {
+    @apply flex flex-col gap-4;
   }
 
   .section {
