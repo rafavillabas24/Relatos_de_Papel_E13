@@ -1,9 +1,8 @@
 import { useState } from "react";
 import { Link, useLocation, useNavigate, useParams } from "react-router";
 import { Button } from "../components/Button";
-import { BookCover } from "../components/books/BookCover";
-import { useBooks } from "../hooks/useBooks";
-import { useCart } from "../hooks/useCart";
+import { BookCover } from "../components/books";
+import { useBooks, useCart } from "../hooks";
 
 export const BookDetailPage = () => {
   const { id } = useParams(); // obtenemos el id del libro desde la URL
@@ -44,12 +43,11 @@ const BookDetail = ({ book }) => {
   const available = Math.max(book.stock - inCart, 0); // lo que aún se puede añadir
   const isSoldOut = book.stock <= 0;
 
-  const stockText =
-    isSoldOut
-      ? "Agotado (0 unidades)"
-      : book.stock <= 5
-        ? `Últimas ${book.stock} unidades · envío en 24-48 h`
-        : "En stock · envío en 24-48 h";
+  const stockText = isSoldOut
+    ? "Agotado (0 unidades)"
+    : book.stock <= 5
+      ? `Últimas ${book.stock} unidades · envío en 24-48 h`
+      : "En stock · envío en 24-48 h";
 
   // Si se entró directamente a la URL no hay página anterior: se va al catálogo
   const goBack = () =>
@@ -63,12 +61,11 @@ const BookDetail = ({ book }) => {
 
   return (
     <div className="book-detail">
-      <button
-        type="button"
-        onClick={goBack}
-        className="book-detail__back"
-      >
-        <i className="fa-solid fa-chevron-left book-detail__back-icon" aria-hidden="true"></i>
+      <button type="button" onClick={goBack} className="book-detail__back">
+        <i
+          className="fa-solid fa-chevron-left book-detail__back-icon"
+          aria-hidden="true"
+        ></i>
         Volver a los resultados
       </button>
 
@@ -84,9 +81,7 @@ const BookDetail = ({ book }) => {
         {/* Información y compra */}
         <section className="book-detail__info">
           <div>
-            <h1 className="page-title page-title--lg">
-              {book.title}
-            </h1>
+            <h1 className="page-title page-title--lg">{book.title}</h1>
             <p className="book-detail__author">{book.author}</p>
             <p className="book-detail__meta">
               {book.genre} · {book.publisher}
@@ -94,9 +89,7 @@ const BookDetail = ({ book }) => {
             </p>
           </div>
 
-          <p className="book-detail__price">
-            {book.price.toFixed(2)} €
-          </p>
+          <p className="book-detail__price">{book.price.toFixed(2)} €</p>
 
           <p className="book-detail__description">{book.description}</p>
 
@@ -109,18 +102,18 @@ const BookDetail = ({ book }) => {
           {isSoldOut ? (
             <>
               {/* Libro agotado: aviso y botón deshabilitado */}
-              <div
-                role="status"
-                className="alert"
-              >
+              <div role="status" className="alert">
                 <i
                   className="fa-solid fa-circle-exclamation alert__icon"
                   aria-hidden="true"
                 ></i>
                 <div>
-                  <p className="book-detail__alert-title">Este libro está agotado</p>
+                  <p className="book-detail__alert-title">
+                    Este libro está agotado
+                  </p>
                   <p className="book-detail__alert-text">
-                    No se puede añadir al carrito. Vuelve a consultarlo más tarde.
+                    No se puede añadir al carrito. Vuelve a consultarlo más
+                    tarde.
                   </p>
                 </div>
               </div>

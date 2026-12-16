@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { OrderItem } from "./OrderItem";
-import { orders } from "../../data/mockData";
-import { useBooks } from "../../hooks/useBooks";
+import { orders } from "../../data";
+import { useBooks } from "../../hooks";
 
 const MAX_ORDERS = 5;
 
@@ -57,7 +57,10 @@ export const OrderList = ({ userId }) => {
 
       {booksLoading || isLoading ? (
         <p className="order-list__status">
-          <i className="fa-solid fa-spinner fa-spin order-list__spinner" aria-hidden="true"></i>
+          <i
+            className="fa-solid fa-spinner fa-spin order-list__spinner"
+            aria-hidden="true"
+          ></i>
           Cargando pedidos…
         </p>
       ) : userOrders.length === 0 ? (

@@ -1,3 +1,4 @@
+import { BookCover } from "../books";
 import { Button } from "../Button";
 
 export const CartItem = ({
@@ -19,9 +20,7 @@ export const CartItem = ({
         <h3 className="cart-item__title">{title}</h3>
         <p className="cart-item__meta">{author}</p>
         <p className="cart-item__price">{price.toFixed(2)} €</p>
-        <p className="cart-item__meta">
-          Subtotal: {lineSubtotal.toFixed(2)} €
-        </p>
+        <p className="cart-item__meta">Subtotal: {lineSubtotal.toFixed(2)} €</p>
 
         <div className="cart-item__controls">
           <Button variant="iconSm" onClick={onDecrease}>

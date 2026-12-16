@@ -12,10 +12,13 @@ export const Navbar = () => {
   const { user, isAuthenticated } = useAuth();
   const navigate = useNavigate();
 
-  const cartItemCount = items.reduce(
-    (total, item) => total + item.quantity,
-    0,
-  );
+  // search
+  const [searchParams] = useSearchParams();
+  const search = searchParams.get("search") ?? "";
+
+  const handleSearch = (query) => {
+    navigate(query ? `/catalogo?search=${query}` : "/");
+  };
 
   return (
     <nav className="navbar">
@@ -25,7 +28,8 @@ export const Navbar = () => {
 
       <SearchBar
         onSearch={(query) =>
-          navigate(//encodeURIComponent: Prepara la URL para la búsqueda, codificando caracteres especiales
+          navigate(
+            //encodeURIComponent: Prepara la URL para la búsqueda, codificando caracteres especiales
             query ? `/catalog?title=${encodeURIComponent(query)}` : "/catalog",
           )
         }
@@ -41,7 +45,9 @@ export const Navbar = () => {
               cartItemCount === 1 ? "artículo" : "artículos"
             }`}
             data-cart-toggle
-            onClick={toggleCart}
+            onClick={() => {
+              toggleCart();
+            }}
           >
             <i className="fa-solid fa-cart-shopping" aria-hidden="true"></i>
           </Button>
@@ -51,6 +57,19 @@ export const Navbar = () => {
             </span>
           )}
         </div>
+
+        {/* user modal */}
+        <UserModal
+          isOpen={isUserOpen}
+          onClose={() => setIsUserOpen(false)}
+          user={user}
+          onLogout={() => {
+            logout();
+          }}
+        />
+
+        {/* cart modal */}
+        <CartModal isOpen={isCartOpen} onClose={() => closeCart()} />
       </div>
     </nav>
   );

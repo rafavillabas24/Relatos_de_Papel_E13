@@ -1,70 +1,25 @@
-import { useEffect, useRef } from "react";
+import { Link } from "react-router";
 import { CartItem } from "./CartItem";
-import { useCart } from "../../hooks/useCart";
-import {Link} from "react-router";
-import {Button} from "../Button";
+import { Modal } from "../Modal";
+import { useCart } from "../../hooks";
 
-export const CartModal = () => {
-  const {
-    items,
-    addToCart,
-    removeFromCart,
-    decreaseQuantity,
-    isCartOpen,
-    closeCart,
-    cartMessages,
-  } = useCart();
-
-  const cartRef = useRef(null);
+export const CartModal = ({ isOpen, onClose }) => {
+  const { items, addToCart, removeFromCart, decreaseQuantity, cartMessages } =
+    useCart();
 
   const cartTotal = items.reduce(
     (total, item) => total + item.price * item.quantity,
     0,
   );
 
-  useEffect(() => {
-    if (!isCartOpen) return;
-
-    const handlePointerDown = (event) => {
-      const target = event.target;
-
-      if (!(target instanceof Element)) return;
-      if (cartRef.current && cartRef.current.contains(target)) return;
-      if (target.closest("[data-cart-toggle]")) return;
-      // Botones de "añadir al carrito": el modal sigue abierto y solo se actualiza
-      if (target.closest("[data-keep-cart-open]")) return;
-
-      closeCart();
-    };
-
-    document.addEventListener("pointerdown", handlePointerDown);
-
-    return () => {
-      document.removeEventListener("pointerdown", handlePointerDown);
-    };
-  }, [isCartOpen, closeCart]);
-
-  if (!isCartOpen) return null;
-
   return (
-    <div
-      ref={cartRef}
-      className="cart-modal"
+    <Modal
+      isOpen={isOpen}
+      onClose={onClose}
+      title="Carrito"
+      ignoreSelector="[data-cart-toggle]"
+      className="w-85"
     >
-      <div className="cart-modal__header">
-        <h2 className="cart-modal__title">Carrito</h2>
-
-        <Button
-          variant="icon"
-          aria-label="Cerrar carrito"
-          onClick={closeCart}
-        >
-          <i className="fa-solid fa-xmark" aria-hidden="true"></i>
-        </Button>
-      </div>
-
-      <hr className="cart-modal__divider" />
-
       {items.length === 0 ? (
         <div className="cart-modal__empty">
           <i
@@ -105,10 +60,10 @@ export const CartModal = () => {
 
           <Link
             to="/checkout"
-            onClick={closeCart}
+            onClick={onClose}
             className="cart-modal__checkout group"
           >
-            Comenzar pedido 
+            Comenzar pedido
             <i
               className="fa-solid fa-arrow-right cart-modal__checkout-icon"
               aria-hidden="true"
@@ -116,6 +71,6 @@ export const CartModal = () => {
           </Link>
         </>
       )}
-    </div>
+    </Modal>
   );
 };

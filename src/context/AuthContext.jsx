@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { AuthContext } from "./auth";
 import { users } from "../data/mockData";
 
-const STORAGE_KEY = "relatos-de-papel:user";
+const STORAGE_KEY = "relatos-de-papel-user";
 
 const getStoredUser = () => {
   try {

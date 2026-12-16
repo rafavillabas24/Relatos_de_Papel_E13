@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router";
 import { Button } from "../Button";
-import { BookCover } from "../books/BookCover";
+import { BookCover } from "../books";
 
 export const Hero = ({ books }) => {
   // Posición aleatoria (0-1) fijada al montar, para que no cambie en cada render

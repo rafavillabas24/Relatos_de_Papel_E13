@@ -1,6 +1,6 @@
 import { useState } from "react";
 
-export const BookCover = ({ src, alt, className = "", loading = "lazy" }) => {
+export const BookCover = ({ src, alt, className = "" }) => {
   const [status, setStatus] = useState("loading");
   const [prevSrc, setPrevSrc] = useState(src);
 
@@ -27,10 +27,10 @@ export const BookCover = ({ src, alt, className = "", loading = "lazy" }) => {
         </div>
       ) : (
         <img
+          key={src}
           src={src}
           alt={alt}
-          loading={loading}
-          decoding="async"
+          loading="lazy"
           onLoad={() => setStatus("loaded")}
           onError={() => setStatus("error")}
           className={`book-cover__img ${
