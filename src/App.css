@@ -411,7 +411,7 @@
   }
 
   .hero__cover-wrap {
-    @apply w-28 transition-all duration-300 ease-out hover:-translate-y-3 hover:scale-105 motion-reduce:transition-none lg:w-42 xl:w-52;
+    @apply block w-28 transition-all duration-300 ease-out hover:-translate-y-3 hover:scale-105 motion-reduce:transition-none lg:w-42 xl:w-52;
   }
 
   .hero__cover {

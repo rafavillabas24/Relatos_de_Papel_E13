@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useNavigate } from "react-router";
+import { Link, useNavigate } from "react-router";
 import { Button } from "../Button";
 import { BookCover } from "../books/BookCover";
 
@@ -34,14 +34,18 @@ export const Hero = ({ books }) => {
           {/* Hero book covers */}
           <div className="hero__covers">
             {heroBooks.map((book) => (
-              <div key={book.id} className="hero__cover-wrap">
+              <Link
+                key={book.id}
+                to={`/books/${book.id}`}
+                className="hero__cover-wrap"
+              >
                 <BookCover
                   src={book.imageUrl}
                   alt={book.title}
                   loading="eager"
                   className="hero__cover"
                 />
-              </div>
+              </Link>
             ))}
           </div>
         </div>
