@@ -89,8 +89,8 @@ export const CartProvider = ({ children }) => {
         const stock = catalogBook?.stock ?? book.stock;
         const existingItem = items.find((item) => item.id === book.id);
 
-        setIsCartOpen(true);
-
+        // Si el libro no se puede comprar no se abre el carrito: el mensaje no se vería,
+        // porque el modal solo muestra avisos de libros que ya están dentro
         if (!Number.isInteger(stock)) {
             setBookCartMessage(
                 book.id,
@@ -106,6 +106,8 @@ export const CartProvider = ({ children }) => {
             );
             return;
         }
+
+        setIsCartOpen(true);
 
         // Lo que ya hay en el carrito más lo que se quiere añadir no puede superar el stock
         if ((existingItem?.quantity ?? 0) + quantity > stock) {

@@ -164,6 +164,7 @@ const BookDetail = ({ book }) => {
                 onClick={handleAddToCart}
                 disabled={available <= 0}
                 className="book-detail__cta"
+                data-keep-cart-open
               >
                 <i className="fa-solid fa-cart-plus" aria-hidden="true"></i>
                 {available <= 0

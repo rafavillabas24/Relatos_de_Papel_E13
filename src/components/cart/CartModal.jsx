@@ -31,6 +31,8 @@ export const CartModal = () => {
       if (!(target instanceof Element)) return;
       if (cartRef.current && cartRef.current.contains(target)) return;
       if (target.closest("[data-cart-toggle]")) return;
+      // Botones de "añadir al carrito": el modal sigue abierto y solo se actualiza
+      if (target.closest("[data-keep-cart-open]")) return;
 
       closeCart();
     };

@@ -264,7 +264,20 @@
   }
 
   .book-card__actions {
-    @apply mt-2 flex justify-end;
+    @apply mt-2 flex items-center justify-end gap-2;
+  }
+
+  /* Libro sin stock: portada apagada, etiqueta "Agotado" y botón deshabilitado */
+  .book-card--sold-out .book-card__img {
+    @apply opacity-60 grayscale;
+  }
+
+  .book-card__sold-out {
+    @apply mr-auto rounded-full bg-accent/10 px-2 py-0.5 text-xs font-medium text-accent;
+  }
+
+  .book-card__cart-btn {
+    @apply disabled:cursor-not-allowed disabled:active:scale-100;
   }
 
   /* ============================================================
