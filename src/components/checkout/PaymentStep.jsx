@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Link } from "react-router";
+import { Link, useNavigate } from "react-router";
 import { useCart } from "../../hooks/useCart";
 import { useForm } from "../../hooks/useForm";
 import { AlertMessage } from "../auth/AlertMessage";
@@ -8,7 +8,6 @@ import { OrderSummary } from "./OrderSummary";
 import { PaymentMethodForm } from "./PaymentMethodForm";
 import { ConfirmPaymentDialog } from "./ConfirmPaymentDialog";
 import { OutOfStockNotice } from "./OutOfStockNotice";
-import { OrderConfirmed } from "./OrderConfirmed";
 import { describePayment, validatePayment } from "./paymentMethods";
 import { checkStock, chargePayment, createOrder } from "../../services/paymentService";
 
@@ -20,7 +19,8 @@ import { checkStock, chargePayment, createOrder } from "../../services/paymentSe
 //   "out-of-stock"   → Avisar de libro agotado (retirar o ajustar), sin cobrar
 //   "charging"       → Enviar el cobro a la pasarela de pago
 //   "rejected"       → Pago rechazado: no se crea pedido ni se descuenta stock
-//   "confirmed"      → Pedido confirmado
+// Pago autorizado → pedido confirmado. Según el enunciado: window.alert,
+// vaciar el carrito y redirigir a la página principal (en este orden).
 const EMPTY_PAYMENT_DATA = {
   cardName: "",
   cardNumber: "",
@@ -38,13 +38,13 @@ const PROCESSING_TEXT = {
 export const PaymentStep = ({ shipping, userId = null }) => {
   const { items, updateQuantity, removeFromCart, clearCart, openCart } = useCart();
   const { values, handleChange, reset } = useForm(EMPTY_PAYMENT_DATA);
+  const navigate = useNavigate();
 
   const [status, setStatus] = useState("form");
   const [methodId, setMethodId] = useState("card");
   const [errors, setErrors] = useState({});
   const [stockProblems, setStockProblems] = useState([]);
   const [rejectionReason, setRejectionReason] = useState("");
-  const [order, setOrder] = useState(null);
 
   const total = items.reduce((sum, item) => sum + item.price * item.quantity, 0);
   const isProcessing = status in PROCESSING_TEXT;
@@ -94,9 +94,13 @@ export const PaymentStep = ({ shipping, userId = null }) => {
       transactionId: payment.transactionId,
     });
     reset(); // borra los datos de pago de la memoria
+
+    // Pago satisfactorio (enunciado): 1) alerta, 2) vaciar carrito, 3) ir a la página principal.
+    window.alert(
+      `¡Pedido realizado!\n\nNº de pedido: ${newOrder.id}\nTotal: ${total.toFixed(2)} €`,
+    );
     clearCart();
-    setOrder(newOrder);
-    setStatus("confirmed");
+    navigate("/home");
   };
 
   const handleBackToCart = () => {
@@ -117,16 +121,12 @@ export const PaymentStep = ({ shipping, userId = null }) => {
 
   // ---------- Qué se dibuja según el estado ----------
 
-  if (status === "confirmed") {
-    return <OrderConfirmed order={order} />;
-  }
-
   if (items.length === 0) {
     return (
       <section className="mx-auto max-w-md py-10 text-center text-text-muted">
         <i className="fa-solid fa-cart-shopping mb-3 text-5xl" aria-hidden="true"></i>
         <p className="mb-4">Tu carrito está vacío.</p>
-        <Link to="/catalogo" className="font-semibold text-primary hover:underline">
+        <Link to="/catalog"className="font-semibold text-primary hover:underline">
           Ir al catálogo
         </Link>
       </section>
