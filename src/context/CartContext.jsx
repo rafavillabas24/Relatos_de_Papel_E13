@@ -156,8 +156,30 @@ export const CartProvider = ({ children }) => {
         );
     };
 
+    // Fija la cantidad exacta de un libro (la usa el pago para ajustar al stock disponible).
+    const updateQuantity = (bookId, quantity) => {
+        clearBookCartMessage(bookId);
+        setItems((currentItems) =>
+            currentItems.flatMap((item) => {
+                if (item.id !== bookId) return [item];
+                if (quantity <= 0) return [];
+                return [{ ...item, quantity }];
+            }),
+        );
+    };
+
+    // Vacía el carrito (se usa cuando el pedido queda confirmado).
+    const clearCart = () => {
+        setItems([]);
+        setCartMessages({});
+    };
+
     const toggleCart = () => {
         setIsCartOpen((isOpen) => !isOpen);
+    };
+
+    const openCart = () => {
+        setIsCartOpen(true);
     };
 
     const closeCart = useCallback(() => {
@@ -165,7 +187,7 @@ export const CartProvider = ({ children }) => {
     }, []);
 
     return (
-        <CartContext.Provider value={{ items, addToCart, removeFromCart, decreaseQuantity, isCartOpen, toggleCart, closeCart, cartMessages }}>
+        <CartContext.Provider value={{ items, addToCart, removeFromCart, decreaseQuantity, updateQuantity, clearCart, isCartOpen, toggleCart, openCart, closeCart, cartMessages }}>
         {children}
         </CartContext.Provider>
     );
