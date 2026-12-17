@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Link, useNavigate } from "react-router";
+import { useNavigate } from "react-router";
 import { useCart } from "../../hooks/useCart";
 import { useForm } from "../../hooks/useForm";
 import { AlertMessage } from "../auth/AlertMessage";
@@ -35,7 +35,7 @@ const PROCESSING_TEXT = {
   charging: "Procesando el pago…",
 };
 
-export const PaymentStep = ({ shipping, userId = null }) => {
+export const PaymentStep = ({ shipping, userId = null, onBack }) => {
   const { items, updateQuantity, removeFromCart, clearCart, openCart } = useCart();
   const { values, handleChange, reset } = useForm(EMPTY_PAYMENT_DATA);
   const navigate = useNavigate();
@@ -121,22 +121,18 @@ export const PaymentStep = ({ shipping, userId = null }) => {
 
   // ---------- Qué se dibuja según el estado ----------
 
-  if (items.length === 0) {
-    return (
-      <section className="mx-auto max-w-md py-10 text-center text-text-muted">
-        <i className="fa-solid fa-cart-shopping mb-3 text-5xl" aria-hidden="true"></i>
-        <p className="mb-4">Tu carrito está vacío.</p>
-        <Link to="/catalog"className="font-semibold text-primary hover:underline">
-          Ir al catálogo
-        </Link>
-      </section>
-    );
-  }
-
   return (
     <div className="grid gap-8 md:grid-cols-[1fr_380px] md:gap-12">
       <div className="space-y-5">
-        <h2 className="font-serif text-2xl font-black">Pago</h2>
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <h2 className="font-serif text-2xl font-black">Pago</h2>
+          {onBack && (
+            <Button variant="text" onClick={onBack} disabled={isProcessing}>
+              <i className="fa-solid fa-arrow-left" aria-hidden="true"></i>
+              Volver a la revisión
+            </Button>
+          )}
+        </div>
 
         {status === "rejected" && (
           <AlertMessage title="Pago rechazado">

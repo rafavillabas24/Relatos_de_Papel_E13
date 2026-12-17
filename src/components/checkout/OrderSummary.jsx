@@ -40,16 +40,18 @@ export const OrderSummary = ({ items, total, shipping }) => {
           <i className="fa-solid fa-truck mr-2 text-primary" aria-hidden="true"></i>
           Envío a
         </p>
-        {shipping?.address ? (
+        {shipping ? (
           <p className="text-text-muted">
-            {shipping.name}
+            {shipping.fullName}
             <br />
-            {shipping.address}
+            {shipping.street}
+            <br />
+            {shipping.postalCode} {shipping.city}
+            <br />
+            Tel. {shipping.phone}
           </p>
         ) : (
-          <p className="text-text-muted">
-            Pendiente del paso de datos de envío.
-          </p>
+          <p className="text-text-muted">Pendiente del paso de envío.</p>
         )}
       </div>
     </section>
