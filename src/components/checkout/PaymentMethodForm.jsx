@@ -18,17 +18,15 @@ export const PaymentMethodForm = ({
   const method = getPaymentMethod(methodId);
 
   return (
-    <form onSubmit={onSubmit} noValidate className="flex flex-col gap-5">
+    <form onSubmit={onSubmit} noValidate className="payment-form">
       <fieldset disabled={isProcessing}>
-        <legend className="mb-3 text-sm font-medium">Método de pago</legend>
-        <div className="grid grid-cols-3 gap-3">
+        <legend className="payment-form__legend">Método de pago</legend>
+        <div className="payment-form__methods">
           {PAYMENT_METHODS.map((option) => (
             <label
               key={option.id}
-              className={`flex cursor-pointer flex-col items-center gap-2 rounded-xl border-2 p-3 text-sm font-medium transition has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-primary ${
-                option.id === methodId
-                  ? "border-primary bg-primary/10 text-primary"
-                  : "border-border hover:border-primary/50"
+              className={`payment-method ${
+                option.id === methodId ? "payment-method--selected" : ""
               }`}
             >
               <input
@@ -37,19 +35,19 @@ export const PaymentMethodForm = ({
                 value={option.id}
                 checked={option.id === methodId}
                 onChange={() => onMethodChange(option.id)}
-                className="sr-only"
+                className="payment-method__radio"
               />
-              <i className={`${option.icon} text-xl`} aria-hidden="true"></i>
+              <i className={`${option.icon} payment-method__icon`} aria-hidden="true"></i>
               {option.label}
             </label>
           ))}
         </div>
       </fieldset>
 
-      <fieldset disabled={isProcessing} className="grid grid-cols-2 gap-4">
-        <legend className="sr-only">Datos de {method.label}</legend>
+      <fieldset disabled={isProcessing} className="form-grid">
+        <legend className="payment-form__hidden-legend">Datos de {method.label}</legend>
         {method.fields.map((field) => (
-          <div key={field.name} className={field.half ? "col-span-1" : "col-span-2"}>
+          <div key={field.name} className={`form-grid__field ${field.half ? "form-grid__field--half" : ""}`}>
             <FormField
               label={field.label}
               id={field.name}
@@ -65,7 +63,7 @@ export const PaymentMethodForm = ({
               aria-describedby={errors[field.name] ? `${field.name}-error` : undefined}
             />
             {errors[field.name] && (
-              <p id={`${field.name}-error`} className="mt-1 text-sm text-accent">
+              <p id={`${field.name}-error`} className="form-field__error">
                 {errors[field.name]}
               </p>
             )}
@@ -73,7 +71,7 @@ export const PaymentMethodForm = ({
         ))}
       </fieldset>
 
-      <p className="flex items-center gap-2 text-xs text-text-muted">
+      <p className="payment-form__secure">
         <i className="fa-solid fa-lock" aria-hidden="true"></i>
         Pago seguro con conexión cifrada. No guardamos los datos de tu tarjeta.
       </p>
@@ -82,10 +80,10 @@ export const PaymentMethodForm = ({
         {isProcessing ? (
           <>
             <i className="fa-solid fa-spinner fa-spin" aria-hidden="true"></i>
-            <span className="font-medium">{processingText}</span>
+            <span className="btn__label">{processingText}</span>
           </>
         ) : (
-          <span className="font-medium">Pagar</span>
+          <span className="btn__label">Pagar</span>
         )}
       </Button>
     </form>

@@ -2,6 +2,7 @@
 const variants = {
   primary: "btn--primary",
   secondary: "btn--secondary",
+  outline: "btn--outline",
   text: "btn--text",
   icon: "btn--icon",
   iconSm: "btn--icon-sm",

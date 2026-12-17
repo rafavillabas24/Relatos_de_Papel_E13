@@ -6,31 +6,31 @@ export const OutOfStockNotice = ({ problems, onAdjust, onRemove, onBackToCart })
   return (
     <section
       role="alert"
-      className="rounded-xl border border-accent bg-accent/10 p-5"
+      className="stock-notice"
     >
-      <h2 className="mb-1 flex items-center gap-2 font-bold text-accent">
+      <h2 className="stock-notice__title">
         <i className="fa-solid fa-box-open" aria-hidden="true"></i>
         Algunos libros se han agotado
       </h2>
-      <p className="mb-4 text-sm">
+      <p className="stock-notice__text">
         Mientras completabas el pedido se han vendido unidades. <strong>No se ha cobrado nada.</strong>
       </p>
 
       {problems.length > 0 ? (
-        <ul className="mb-4 space-y-3">
+        <ul className="stock-notice__items">
           {problems.map((problem) => (
             <li
               key={problem.id}
-              className="flex flex-wrap items-center justify-between gap-3 rounded-lg bg-background p-3"
+              className="stock-notice__item"
             >
               <div>
-                <p className="font-medium">{problem.title}</p>
-                <p className="text-sm text-text-muted">
+                <p className="stock-notice__book-title">{problem.title}</p>
+                <p className="stock-notice__book-meta">
                   Pedías {problem.requested},{" "}
                   {problem.available === 0 ? "ya no queda ninguno" : `quedan ${problem.available}`}.
                 </p>
               </div>
-              <div className="flex gap-2">
+              <div className="stock-notice__actions">
                 {problem.available > 0 && (
                   <Button variant="secondary" onClick={() => onAdjust(problem)}>
                     Ajustar a {problem.available}
@@ -44,8 +44,8 @@ export const OutOfStockNotice = ({ problems, onAdjust, onRemove, onBackToCart })
           ))}
         </ul>
       ) : (
-        <p className="mb-4 text-sm font-medium text-primary">
-          <i className="fa-solid fa-check mr-2" aria-hidden="true"></i>
+        <p className="stock-notice__success">
+          <i className="fa-solid fa-check stock-notice__success-icon" aria-hidden="true"></i>
           Carrito actualizado.
         </p>
       )}

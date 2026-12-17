@@ -2,46 +2,46 @@
 // Componente presentacional: solo pinta lo que recibe por props.
 export const OrderSummary = ({ items, total, shipping }) => {
   return (
-    <section className="rounded-xl border border-border bg-surface p-5">
-      <h2 className="mb-4 text-lg font-bold">Resumen del pedido</h2>
+    <section className="order-summary">
+      <h2 className="order-summary__title">Resumen del pedido</h2>
 
-      <ul className="space-y-3">
+      <ul className="order-summary__items">
         {items.map((item) => (
-          <li key={item.id} className="flex items-center gap-3">
+          <li key={item.id} className="order-summary__item">
             <img
               src={item.imageUrl}
               alt=""
-              className="h-16 w-11 shrink-0 rounded object-cover shadow-sm"
+              className="order-summary__thumb"
             />
-            <div className="min-w-0 flex-1">
-              <p className="truncate font-medium">{item.title}</p>
-              <p className="text-sm text-text-muted">
+            <div className="order-summary__book">
+              <p className="order-summary__book-title">{item.title}</p>
+              <p className="order-summary__book-meta">
                 {item.quantity} × {item.price.toFixed(2)} €
               </p>
             </div>
-            <span className="font-medium">
+            <span className="order-summary__line-total">
               {(item.price * item.quantity).toFixed(2)} €
             </span>
           </li>
         ))}
       </ul>
 
-      <div className="mt-4 flex justify-between border-t border-text/15 pt-3">
+      <div className="order-summary__row">
         <span>Gastos de envío</span>
         <span>Gratis</span>
       </div>
-      <div className="mt-3 flex justify-between border-t border-text/15 pt-3 text-lg font-bold">
+      <div className="order-summary__row order-summary__row--total">
         <span>Total</span>
         <span>{total.toFixed(2)} €</span>
       </div>
 
-      <div className="mt-5 rounded-lg bg-background p-3 text-sm">
-        <p className="mb-1 font-medium">
-          <i className="fa-solid fa-truck mr-2 text-primary" aria-hidden="true"></i>
+      <div className="order-summary__shipping">
+        <p className="order-summary__shipping-title">
+          <i className="fa-solid fa-truck order-summary__shipping-icon" aria-hidden="true"></i>
           Envío a
         </p>
         {shipping ? (
-          <p className="text-text-muted">
+          <p className="order-summary__shipping-text">
             {shipping.fullName}
             <br />
             {shipping.street}
@@ -51,7 +51,7 @@ export const OrderSummary = ({ items, total, shipping }) => {
             Tel. {shipping.phone}
           </p>
         ) : (
-          <p className="text-text-muted">Pendiente del paso de envío.</p>
+          <p className="order-summary__shipping-text">Pendiente del paso de envío.</p>
         )}
       </div>
     </section>

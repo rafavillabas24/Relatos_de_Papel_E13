@@ -102,6 +102,10 @@
     @apply rounded-lg px-4 py-2 text-text;
   }
 
+  .btn--outline {
+    @apply rounded-lg border border-border px-4 py-2 text-text hover:bg-primary/10;
+  }
+
   .btn--icon {
     @apply size-10 rounded-full text-text hover:bg-primary/10;
   }
@@ -384,6 +388,46 @@
 
   .cart-item__alert-text {
     @apply leading-snug whitespace-nowrap;
+  }
+
+  /* ============================================================
+     Modal de usuario (navbar)
+     ============================================================ */
+  .user-modal {
+    @apply w-72;
+  }
+
+  .user-modal__body {
+    @apply mt-2 flex flex-col gap-4;
+  }
+
+  .user-modal__header {
+    @apply flex items-center gap-3;
+  }
+
+  /* Icono genérico cuando no hay sesión iniciada */
+  .user-modal__guest-avatar {
+    @apply flex size-16 shrink-0 items-center justify-center rounded-full bg-text/10 text-2xl text-text/50;
+  }
+
+  .user-modal__identity {
+    @apply min-w-0;
+  }
+
+  .user-modal__name {
+    @apply truncate font-serif;
+  }
+
+  .user-modal__text {
+    @apply text-sm text-text/60;
+  }
+
+  .user-modal__email {
+    @apply truncate text-sm text-text/60;
+  }
+
+  .user-modal__link {
+    @apply mt-1 flex items-center gap-1 text-primary hover:underline;
   }
 
   /* ============================================================
@@ -683,6 +727,27 @@
     @apply w-full rounded-lg border border-border bg-background px-4 py-3 text-text placeholder:text-text-muted focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none;
   }
 
+  .form-field__error {
+    @apply mt-1 text-sm text-accent;
+  }
+
+  /* Rejilla de dos columnas para formularios (envío, datos de pago) */
+  .form-grid {
+    @apply grid grid-cols-2 gap-4;
+  }
+
+  .form-grid__field {
+    @apply col-span-2;
+  }
+
+  .form-grid__field--half {
+    @apply col-span-1;
+  }
+
+  .form-grid__actions {
+    @apply col-span-2 flex justify-end pt-2;
+  }
+
   /* ============================================================
      Perfil
      ============================================================ */
@@ -845,5 +910,286 @@
 
   .order-card__total {
     @apply font-bold;
+  }
+
+  /* ============================================================
+     Checkout
+     ============================================================ */
+  .checkout {
+    @apply mx-auto max-w-6xl px-6 py-10;
+  }
+
+  /* Carrito vacío */
+  .checkout-empty {
+    @apply mx-auto max-w-md px-6 py-16 text-center text-text-muted;
+  }
+
+  .checkout-empty__icon {
+    @apply mb-3 text-5xl;
+  }
+
+  .checkout-empty__text {
+    @apply mb-4;
+  }
+
+  .checkout-empty__link {
+    @apply font-semibold text-primary hover:underline;
+  }
+
+  /* Indicador de progreso: 1 Envío · 2 Revisión · 3 Pago */
+  .checkout-steps {
+    @apply mb-8 flex items-center gap-2 text-sm sm:gap-4;
+  }
+
+  .checkout-steps__item {
+    @apply flex items-center gap-2 sm:gap-4;
+  }
+
+  .checkout-steps__step {
+    @apply flex items-center gap-2 font-medium text-text-muted;
+  }
+
+  .checkout-steps__step--done {
+    @apply text-text;
+  }
+
+  .checkout-steps__step--current {
+    @apply text-primary;
+  }
+
+  .checkout-steps__number {
+    @apply grid size-8 place-items-center rounded-full border-2 border-border;
+  }
+
+  .checkout-steps__number--done {
+    @apply border-primary text-primary;
+  }
+
+  .checkout-steps__number--current {
+    @apply border-primary bg-primary text-white;
+  }
+
+  .checkout-steps__separator {
+    @apply h-px w-6 bg-border sm:w-12;
+  }
+
+  /* Cabecera común de cada paso (envío, revisión, pago) */
+  .checkout-step {
+    @apply max-w-2xl;
+  }
+
+  .checkout-step__title {
+    @apply font-serif text-2xl font-black;
+  }
+
+  .checkout-step__lead {
+    @apply mt-1 mb-6 text-text-muted;
+  }
+
+  /* Paso 2: revisión */
+  .order-review__actions {
+    @apply mt-6 flex flex-wrap items-center justify-between gap-3;
+  }
+
+  .order-review__secondary-actions {
+    @apply flex flex-wrap gap-2;
+  }
+
+  /* Resumen del pedido (revisión y pago) */
+  .order-summary {
+    @apply rounded-xl border border-border bg-surface p-5;
+  }
+
+  .order-summary__title {
+    @apply mb-4 text-lg font-bold;
+  }
+
+  .order-summary__items {
+    @apply space-y-3;
+  }
+
+  .order-summary__item {
+    @apply flex items-center gap-3;
+  }
+
+  .order-summary__thumb {
+    @apply h-16 w-11 shrink-0 rounded object-cover shadow-sm;
+  }
+
+  .order-summary__book {
+    @apply min-w-0 flex-1;
+  }
+
+  .order-summary__book-title {
+    @apply truncate font-medium;
+  }
+
+  .order-summary__book-meta {
+    @apply text-sm text-text-muted;
+  }
+
+  .order-summary__line-total {
+    @apply font-medium;
+  }
+
+  .order-summary__row {
+    @apply mt-4 flex justify-between border-t border-text/15 pt-3;
+  }
+
+  .order-summary__row--total {
+    @apply mt-3 text-lg font-bold;
+  }
+
+  .order-summary__shipping {
+    @apply mt-5 rounded-lg bg-background p-3 text-sm;
+  }
+
+  .order-summary__shipping-title {
+    @apply mb-1 font-medium;
+  }
+
+  .order-summary__shipping-icon {
+    @apply mr-2 text-primary;
+  }
+
+  .order-summary__shipping-text {
+    @apply text-text-muted;
+  }
+
+  /* Paso 3: pago */
+  .payment-step {
+    @apply grid gap-8 md:grid-cols-[1fr_380px] md:gap-12;
+  }
+
+  .payment-step__main {
+    @apply space-y-5;
+  }
+
+  .payment-step__header {
+    @apply flex flex-wrap items-center justify-between gap-3;
+  }
+
+  .payment-step__aside {
+    @apply md:sticky md:top-6 md:self-start;
+  }
+
+  .payment-form {
+    @apply flex flex-col gap-5;
+  }
+
+  .payment-form__legend {
+    @apply mb-3 text-sm font-medium;
+  }
+
+  .payment-form__hidden-legend {
+    @apply sr-only;
+  }
+
+  .payment-form__methods {
+    @apply grid grid-cols-3 gap-3;
+  }
+
+  .payment-form__secure {
+    @apply flex items-center gap-2 text-xs text-text-muted;
+  }
+
+  /* Opción del selector de método de pago (label con radio oculto) */
+  .payment-method {
+    @apply flex cursor-pointer flex-col items-center gap-2 rounded-xl border-2 border-border p-3 text-sm font-medium transition hover:border-primary/50 has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-primary;
+  }
+
+  .payment-method--selected {
+    @apply border-primary bg-primary/10 text-primary hover:border-primary;
+  }
+
+  .payment-method__radio {
+    @apply sr-only;
+  }
+
+  .payment-method__icon {
+    @apply text-xl;
+  }
+
+  /* Compra cancelada desde el diálogo de confirmación */
+  .payment-cancelled {
+    @apply rounded-xl border border-border bg-surface p-5;
+  }
+
+  .payment-cancelled__title {
+    @apply mb-1 font-bold;
+  }
+
+  .payment-cancelled__text {
+    @apply mb-4 text-sm text-text-muted;
+  }
+
+  .payment-cancelled__actions {
+    @apply flex flex-wrap gap-3;
+  }
+
+  /* Aviso de libros agotados al revalidar el stock */
+  .stock-notice {
+    @apply rounded-xl border border-accent bg-accent/10 p-5;
+  }
+
+  .stock-notice__title {
+    @apply mb-1 flex items-center gap-2 font-bold text-accent;
+  }
+
+  .stock-notice__text {
+    @apply mb-4 text-sm;
+  }
+
+  .stock-notice__items {
+    @apply mb-4 space-y-3;
+  }
+
+  .stock-notice__item {
+    @apply flex flex-wrap items-center justify-between gap-3 rounded-lg bg-background p-3;
+  }
+
+  .stock-notice__book-title {
+    @apply font-medium;
+  }
+
+  .stock-notice__book-meta {
+    @apply text-sm text-text-muted;
+  }
+
+  .stock-notice__actions {
+    @apply flex gap-2;
+  }
+
+  .stock-notice__success {
+    @apply mb-4 text-sm font-medium text-primary;
+  }
+
+  .stock-notice__success-icon {
+    @apply mr-2;
+  }
+
+  /* Diálogo de confirmación del pago */
+  .confirm-dialog__backdrop {
+    @apply fixed inset-0 z-50 flex items-center justify-center bg-text/40 p-4 backdrop-blur-sm;
+  }
+
+  .confirm-dialog {
+    @apply w-full max-w-sm rounded-xl bg-background p-6 shadow-xl transition-all duration-200 starting:scale-95 starting:opacity-0;
+  }
+
+  .confirm-dialog__title {
+    @apply mb-2 text-lg font-bold;
+  }
+
+  .confirm-dialog__text {
+    @apply mb-6 text-text-muted;
+  }
+
+  .confirm-dialog__amount {
+    @apply text-text;
+  }
+
+  .confirm-dialog__actions {
+    @apply flex justify-end gap-3;
   }
 }

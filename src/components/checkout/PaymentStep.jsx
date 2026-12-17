@@ -122,10 +122,10 @@ export const PaymentStep = ({ shipping, userId = null, onBack }) => {
   // ---------- Qué se dibuja según el estado ----------
 
   return (
-    <div className="grid gap-8 md:grid-cols-[1fr_380px] md:gap-12">
-      <div className="space-y-5">
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <h2 className="font-serif text-2xl font-black">Pago</h2>
+    <div className="payment-step">
+      <div className="payment-step__main">
+        <div className="payment-step__header">
+          <h2 className="checkout-step__title">Pago</h2>
           {onBack && (
             <Button variant="text" onClick={onBack} disabled={isProcessing}>
               <i className="fa-solid fa-arrow-left" aria-hidden="true"></i>
@@ -142,12 +142,12 @@ export const PaymentStep = ({ shipping, userId = null, onBack }) => {
         )}
 
         {status === "cancelled" ? (
-          <section className="rounded-xl border border-border bg-surface p-5">
-            <h3 className="mb-1 font-bold">Compra cancelada</h3>
-            <p className="mb-4 text-sm text-text-muted">
+          <section className="payment-cancelled">
+            <h3 className="payment-cancelled__title">Compra cancelada</h3>
+            <p className="payment-cancelled__text">
               No se ha cobrado nada y tu carrito se conserva.
             </p>
-            <div className="flex flex-wrap gap-3">
+            <div className="payment-cancelled__actions">
               <Button onClick={handleBackToCart}>Volver al carrito</Button>
               <Button variant="text" onClick={() => setStatus("form")}>
                 Seguir con el pago
@@ -175,7 +175,7 @@ export const PaymentStep = ({ shipping, userId = null, onBack }) => {
         )}
       </div>
 
-      <aside className="md:sticky md:top-6 md:self-start">
+      <aside className="payment-step__aside">
         <OrderSummary items={items} total={total} shipping={shipping} />
       </aside>
 

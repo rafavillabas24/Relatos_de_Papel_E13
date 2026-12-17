@@ -29,10 +29,10 @@ const CheckoutContent = () => {
 
   if (items.length === 0) {
     return (
-      <section className="mx-auto max-w-md px-6 py-16 text-center text-text-muted">
-        <i className="fa-solid fa-cart-shopping mb-3 text-5xl" aria-hidden="true"></i>
-        <p className="mb-4">Tu carrito está vacío.</p>
-        <Link to="/catalog" className="font-semibold text-primary hover:underline">
+      <section className="checkout-empty">
+        <i className="fa-solid fa-cart-shopping checkout-empty__icon" aria-hidden="true"></i>
+        <p className="checkout-empty__text">Tu carrito está vacío.</p>
+        <Link to="/catalog" className="checkout-empty__link">
           Ir al catálogo
         </Link>
       </section>
@@ -40,7 +40,7 @@ const CheckoutContent = () => {
   }
 
   return (
-    <div className="mx-auto max-w-6xl px-6 py-10">
+    <div className="checkout">
       <CheckoutSteps currentStep={step} />
 
       {step === "shipping" && (

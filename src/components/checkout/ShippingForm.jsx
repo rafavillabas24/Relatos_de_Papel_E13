@@ -20,13 +20,13 @@ export const ShippingForm = ({ initialValues, onNext }) => {
   };
 
   return (
-    <section className="max-w-2xl">
-      <h2 className="mb-1 font-serif text-2xl font-black">Dirección de envío</h2>
-      <p className="mb-6 text-text-muted">¿Dónde quieres recibir tus libros?</p>
+    <section className="checkout-step">
+      <h2 className="checkout-step__title">Dirección de envío</h2>
+      <p className="checkout-step__lead">¿Dónde quieres recibir tus libros?</p>
 
-      <form onSubmit={handleSubmit} noValidate className="grid grid-cols-2 gap-4">
+      <form onSubmit={handleSubmit} noValidate className="form-grid">
         {SHIPPING_FIELDS.map((field) => (
-          <div key={field.name} className={field.half ? "col-span-1" : "col-span-2"}>
+          <div key={field.name} className={`form-grid__field ${field.half ? "form-grid__field--half" : ""}`}>
             <FormField
               label={field.label}
               id={field.name}
@@ -41,14 +41,14 @@ export const ShippingForm = ({ initialValues, onNext }) => {
               aria-describedby={errors[field.name] ? `${field.name}-error` : undefined}
             />
             {errors[field.name] && (
-              <p id={`${field.name}-error`} className="mt-1 text-sm text-accent">
+              <p id={`${field.name}-error`} className="form-field__error">
                 {errors[field.name]}
               </p>
             )}
           </div>
         ))}
 
-        <div className="col-span-2 flex justify-end pt-2">
+        <div className="form-grid__actions">
           <Button type="submit">
             Continuar a la revisión
             <i className="fa-solid fa-arrow-right" aria-hidden="true"></i>

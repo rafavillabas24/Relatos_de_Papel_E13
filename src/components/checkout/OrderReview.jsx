@@ -8,16 +8,16 @@ export const OrderReview = ({ shipping, onEditShipping, onNext }) => {
   const total = items.reduce((sum, item) => sum + item.price * item.quantity, 0);
 
   return (
-    <section className="max-w-2xl">
-      <h2 className="mb-1 font-serif text-2xl font-black">Revisa tu pedido</h2>
-      <p className="mb-6 text-text-muted">
+    <section className="checkout-step">
+      <h2 className="checkout-step__title">Revisa tu pedido</h2>
+      <p className="checkout-step__lead">
         Comprueba los libros, las cantidades y la dirección antes de pagar.
       </p>
 
       <OrderSummary items={items} total={total} shipping={shipping} />
 
-      <div className="mt-6 flex flex-wrap items-center justify-between gap-3">
-        <div className="flex flex-wrap gap-2">
+      <div className="order-review__actions">
+        <div className="order-review__secondary-actions">
           <Button variant="secondary" onClick={onEditShipping}>
             <i className="fa-solid fa-pen" aria-hidden="true"></i>
             Editar dirección
