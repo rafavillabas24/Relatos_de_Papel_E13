@@ -1,12 +1,12 @@
 import { useEffect, useState } from "react";
 import { OrderItem } from "./OrderItem";
-import { orders } from "../../data/mockData";
-import { books } from "../../data/books";
+import { orders } from "../../data";
+import { useBooks } from "../../hooks";
 
 const MAX_ORDERS = 5;
 
 // Simula una petición al back-end: últimos pedidos del usuario con sus libros.
-const fetchLastOrders = (userId) =>
+const fetchLastOrders = (userId, books) =>
   new Promise((resolve) => {
     setTimeout(() => {
       const result = orders
@@ -33,10 +33,14 @@ const fetchLastOrders = (userId) =>
 export const OrderList = ({ userId }) => {
   const [userOrders, setUserOrders] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
+  const { books, loading: booksLoading } = useBooks();
 
   useEffect(() => {
+    // Los pedidos necesitan los libros para mostrar sus datos y calcular el total
+    if (booksLoading) return;
+
     let ignore = false;
-    fetchLastOrders(userId).then((data) => {
+    fetchLastOrders(userId, books).then((data) => {
       if (!ignore) {
         setUserOrders(data);
         setIsLoading(false);
@@ -45,23 +49,26 @@ export const OrderList = ({ userId }) => {
     return () => {
       ignore = true;
     };
-  }, [userId]);
+  }, [userId, books, booksLoading]);
 
   return (
     <section>
-      <h2 className="mb-4 text-xl font-bold">Últimos pedidos</h2>
+      <h2 className="order-list__title">Últimos pedidos</h2>
 
-      {isLoading ? (
-        <p className="text-text-muted">
-          <i className="fa-solid fa-spinner fa-spin mr-2" aria-hidden="true"></i>
+      {booksLoading || isLoading ? (
+        <p className="order-list__status">
+          <i
+            className="fa-solid fa-spinner fa-spin order-list__spinner"
+            aria-hidden="true"
+          ></i>
           Cargando pedidos…
         </p>
       ) : userOrders.length === 0 ? (
-        <p className="rounded-xl border border-dashed border-border p-6 text-center text-text-muted">
+        <p className="order-list__empty">
           Todavía no has realizado ningún pedido.
         </p>
       ) : (
-        <div className="space-y-4">
+        <div className="order-list__items">
           {userOrders.map((order) => (
             <OrderItem key={order.id} {...order} />
           ))}

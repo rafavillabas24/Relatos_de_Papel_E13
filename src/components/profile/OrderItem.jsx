@@ -1,7 +1,8 @@
-const statusStyles = {
-  Entregado: "bg-primary/15 text-primary",
-  "En camino": "bg-secondary/30 text-text",
-  Cancelado: "bg-accent/15 text-accent",
+// Modificador de .order-card__status (App.css) según el estado del pedido
+const statusModifiers = {
+  Entregado: "order-card__status--delivered",
+  "En camino": "order-card__status--shipping",
+  Cancelado: "order-card__status--cancelled",
 };
 
 const formatDate = (date) =>
@@ -13,41 +14,41 @@ const formatDate = (date) =>
 
 export const OrderItem = ({ id, date, status, items, total }) => {
   return (
-    <article className="rounded-xl border border-border bg-background p-4 transition hover:shadow-md">
-      <header className="flex flex-wrap items-center justify-between gap-2">
+    <article className="order-card">
+      <header className="order-card__header">
         <div>
-          <h3 className="font-bold">Pedido {id}</h3>
-          <p className="text-sm text-text-muted">{formatDate(date)}</p>
+          <h3 className="order-card__id">Pedido {id}</h3>
+          <p className="order-card__muted">{formatDate(date)}</p>
         </div>
         <span
-          className={`rounded-full px-3 py-1 text-xs font-semibold ${statusStyles[status] ?? "bg-surface"}`}
+          className={`order-card__status ${statusModifiers[status] ?? ""}`}
         >
           {status}
         </span>
       </header>
 
-      <ul className="mt-4 space-y-3">
+      <ul className="order-card__items">
         {items.map(({ book, quantity }) => (
-          <li key={book.id} className="flex items-center gap-3">
+          <li key={book.id} className="order-card__line">
             <img
               src={book.imageUrl}
               alt={`Portada de ${book.title}`}
-              className="h-14 w-10 shrink-0 rounded object-cover"
+              className="order-card__thumb"
             />
-            <div className="min-w-0 flex-1">
-              <p className="truncate text-sm font-medium">{book.title}</p>
-              <p className="truncate text-xs text-text-muted">{book.author}</p>
+            <div className="order-card__book">
+              <p className="order-card__book-title">{book.title}</p>
+              <p className="order-card__book-author">{book.author}</p>
             </div>
-            <p className="shrink-0 text-sm text-text-muted">
+            <p className="order-card__qty">
               {quantity} × {book.price.toFixed(2)} €
             </p>
           </li>
         ))}
       </ul>
 
-      <footer className="mt-4 flex justify-between border-t border-border pt-3">
-        <span className="text-sm text-text-muted">Total</span>
-        <span className="font-bold">{total.toFixed(2)} €</span>
+      <footer className="order-card__footer">
+        <span className="order-card__muted">Total</span>
+        <span className="order-card__total">{total.toFixed(2)} €</span>
       </footer>
     </article>
   );

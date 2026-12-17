@@ -1,29 +1,29 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 
 export const BookCover = ({ src, alt, className = "", loading = "lazy" }) => {
   const [status, setStatus] = useState("loading");
+  const [prevSrc, setPrevSrc] = useState(src);
 
-  useEffect(() => {
+  // Reiniciar el estado durante el render cuando cambia la imagen
+  if (src !== prevSrc) {
+    setPrevSrc(src);
     setStatus("loading");
-  }, [src]);
+  }
 
   return (
-    <div
-      className={`relative aspect-2/3 overflow-hidden rounded-lg shadow-md ${className}`}
-    >
+    <div className={`book-cover ${className}`}>
       {status === "loading" && (
-        <div
-          role="status"
-          className="absolute inset-0 flex items-center justify-center bg-gray-200"
-        >
-          <div className="w-8 h-8 rounded-full border-4 border-gray-300 border-t-gray-700 animate-spin" />
+        <div role="status" className="book-cover__loader">
+          <div className="spinner spinner--neutral" />
         </div>
       )}
 
       {status === "error" ? (
-        <div className="absoluteflex flex-col items-center justify-center gap-2 text-text/40 p-3">
-          <span className="text-3xl">📖</span>
-          <span className="text-xs text-center">Portada no disponible</span>
+        <div className="book-cover__fallback">
+          <span className="book-cover__fallback-icon">📖</span>
+          <span className="book-cover__fallback-text">
+            Portada no disponible
+          </span>
         </div>
       ) : (
         <img
@@ -33,8 +33,8 @@ export const BookCover = ({ src, alt, className = "", loading = "lazy" }) => {
           decoding="async"
           onLoad={() => setStatus("loaded")}
           onError={() => setStatus("error")}
-          className={`absolute inset-0 w-full h-full object-contain transition-opacity duration-500 ${
-            status === "loaded" ? "opacity-100" : "opacity-0"
+          className={`book-cover__img ${
+            status === "loaded" ? "book-cover__img--loaded" : ""
           }`}
         />
       )}

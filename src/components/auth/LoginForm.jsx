@@ -3,8 +3,7 @@ import { useNavigate } from "react-router";
 import { Button } from "../Button";
 import { FormField } from "./FormField";
 import { AlertMessage } from "./AlertMessage";
-import { useForm } from "../../hooks/useForm";
-import { useAuth } from "../../hooks/useAuth";
+import { useForm, useAuth } from "../../hooks";
 
 export const LoginForm = () => {
   const { values, handleChange, reset } = useForm({ email: "", password: "" });
@@ -23,7 +22,7 @@ export const LoginForm = () => {
   };
 
   return (
-    <form onSubmit={handleSubmit} className="flex max-w-md flex-col gap-5">
+    <form onSubmit={handleSubmit} className="login-form">
       <FormField
         label="Email"
         id="email"
@@ -47,7 +46,7 @@ export const LoginForm = () => {
         onChange={handleChange}
       />
 
-      <div className="grid pt-2">
+      <div className="login-form__actions">
         <Button type="submit">Iniciar sesión</Button>
       </div>
 
